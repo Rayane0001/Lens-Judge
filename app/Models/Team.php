@@ -19,8 +19,8 @@ class Team extends Model
       'description',
       'visual',
       'creation_date',
-      'competition_id',
-      'coach_id',
+      'id_competition',
+      'id_coach',
   ];
 
   protected $dates = ['date_creation', 'created_at', 'updated_at'];
@@ -28,17 +28,18 @@ class Team extends Model
   /**
    * The members of the team (including the coach).
    */
-  public function members(): HasMany
-  {
-    return $this->hasMany(User::class, 'equipe_id');
-  }
+    // Définir la relation many-to-many avec User
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'compose', 'id_team', 'id_user');
+    }
 
   /**
    * The coach of the team.
    */
   public function coach(): BelongsTo
   {
-    return $this->belongsTo(User::class, 'coach_id');
+    return $this->belongsTo(User::class, 'id_coach');
   }
 
   /**
@@ -46,7 +47,7 @@ class Team extends Model
    */
   public function competition(): BelongsTo
   {
-    return $this->belongsTo(Competition::class, 'competition_id');
+    return $this->belongsTo(Competition::class, 'id_competition');
   }
 
   /**

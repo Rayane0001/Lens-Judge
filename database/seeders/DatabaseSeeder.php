@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\DiscussionThread;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -12,18 +12,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Création d'un utilisateur de test
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-            'password' => bcrypt('password'), // Ajout d'un mot de passe sécurisé
-        ]);
+        $this->call(CompetitionSeeder::class);
+        $this->call(UserSeeder::class);
+        $this->call(TeamSeeder::class);
+        $this->call(ComposeSeeder::class);
+        $this->call(ChallengeSeeder::class);
+        $this->call(DiscussionThreadSeeder::class);
+        $this->call(SubmissionSeeder::class);
 
-        // Appel des autres seeders
-        $this->call([
-//            TeamSeeder::class,
-//            TestSeeder::class, // S'assurer que ce seeder existe bien
-            CompetitionSeeder::class, // Ajout du CompetitionSeeder
-        ]);
     }
 }

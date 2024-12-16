@@ -9,7 +9,7 @@ class Challenge extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'description', 'competition_id'];
+    protected $fillable = ['name', 'difficulty_level', 'statement', 'description', 'id_competition'];
 
     public function competition()
     {

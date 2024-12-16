@@ -9,10 +9,11 @@ return new class extends Migration {
     {
         Schema::create('challenges', function (Blueprint $table) {
             $table->id();
-            $table->string('title'); // Titre du challenge
+            $table->string('name');
+            $table->string('difficulty_level');
             $table->text('description'); // Description du challenge
-            $table->string('pdf_link'); // Lien vers le fichier PDF du challenge
-            $table->char('letter', 1); // Lettre associée au challenge (A, B, C, etc.)
+            $table->string('statement'); // Lien vers le fichier PDF du challenge
+            $table->foreignId('id_competition')->constrained('competitions')->onDelete('cascade');
             $table->timestamps(); // Dates de création et de mise à jour
         });
     }

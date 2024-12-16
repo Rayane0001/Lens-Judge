@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name'); // Nom de l'utilisateur
             $table->string('email')->unique(); // Email unique
             $table->timestamp('email_verified_at')->nullable(); // Email vérifié (peut être null)
+            $table->integer('id_team')->nullable();
             $table->string('password'); // Mot de passe
             $table->rememberToken(); // Jeton pour se souvenir des connexions
             $table->timestamps(); // Champs created_at et updated_at
