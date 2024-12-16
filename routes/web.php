@@ -60,17 +60,19 @@ Route::post('/login', function (Request $request) {
     return back()->withErrors(['email' => 'Les informations de connexion sont incorrectes.']);
 });
 
-// Déconnexion
-Route::post('/logout', function (Request $request) {
+
+/* Authentification requise */
+
+Route::middleware('auth')->group(function () {
+  // Déconnexion
+  Route::post('/logout', function (Request $request) {
     Auth::logout();
     $request->session()->invalidate();
     $request->session()->regenerateToken();
     return redirect()->route('home');
-})->name('logout');
+  })->name('logout');
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
-
-Route::middleware('auth')->group(function () {
+  // Dashboard
   Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
   Route::get('/dashboard/edit', [DashboardController::class, 'edit'])->name('dashboard.edit');
   Route::post('/dashboard/update', [DashboardController::class, 'update'])->name('dashboard.update');
