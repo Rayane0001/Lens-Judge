@@ -19,11 +19,10 @@ class ChallengeFactory extends Factory
     public function definition(): array
     {
         return [
-            'nom' => $this->faker->sentence(3),
-            'difficulte' => $this->faker->randomElement(['Facile', 'Moyenne', 'Difficile']),
-            'enonce' => $this->faker->paragraph(),
-            'visuel' => $this->faker->imageUrl(640, 480, 'challenge', true),
-            'user_id' => User::factory(),
+            'name' => $this->faker->sentence(3),
+            'difficulty_level' => $this->faker->randomElement(['Facile', 'Moyenne', 'Difficile']),
+            'description' => $this->faker->sentence(10),
+            'statement' => $this->faker->paragraph(),
         ];
     }
 }
