@@ -148,6 +148,7 @@ class Team {
 + description : Text
 + visual : String
 + id_competition : integer <FK>
++ id_coach : integer <FK>
   }
 
 class Test {
