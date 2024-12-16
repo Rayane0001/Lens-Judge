@@ -1,28 +1,23 @@
-@extends('layout')
+@extends('layouts.layout')
 
-@section('title', 'Compétition : ' . $competition->name)
+@section('title', $competition->name)
 
 @section('content')
-    <div class="container py-5">
-        <!-- Titre de la compétition -->
-        <h1 class="display-4 mb-4">{{ $competition->name }}</h1>
+    <x-banner title="{{ $competition->name }}" subtitle="Détails de la compétition" />
 
-        <!-- Description de la compétition -->
-        <p class="lead mb-4">{{ $competition->description }}</p>
+    <p>{{ $competition->description }}</p>
+    <p><strong>Débute le :</strong> {{ $competition->start_date }}</p>
+    <p><strong>Termine le :</strong> {{ $competition->end_date }}</p>
 
-        <!-- Liste des challenges -->
-        <h2 class="mb-3">Challenges</h2>
-        <ul class="list-group mb-4">
-            @foreach ($competition->challenges as $challenge)
-                <li class="list-group-item">
-                    <a href="{{ route('competitions.challenges.show', [$competition->id, $challenge->id]) }}" class="text-decoration-none text-dark">
-                        {{ $challenge->name }}
-                    </a>
-                </li>
-            @endforeach
-        </ul>
-
-        <!-- Lien vers le classement -->
-        <h2><a href="{{ route('competitions.ranking', $competition->id) }}" class="btn btn-link">Voir le classement</a></h2>
-    </div>
+    <h3>Liste des Challenges</h3>
+    <ul>
+        @forelse ($competition->challenges as $challenge)
+            <li>
+                <a href="{{ route('competitions.challenges.show', [$competition->id, $challenge->id]) }}">{{ $challenge->title }} ({{ $challenge->letter }})</a>
+                <p>{{ $challenge->description }}</p>
+            </li>
+        @empty
+            <p>Aucun challenge disponible pour cette compétition.</p>
+        @endforelse
+    </ul>
 @endsection
