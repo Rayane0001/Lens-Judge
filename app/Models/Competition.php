@@ -10,7 +10,7 @@ class Competition extends Model
     use HasFactory;
 
     // Les colonnes modifiables
-    protected $fillable = ['name', 'description', 'start_date', 'end_date'];
+    protected $fillable = ['name', 'description', 'registration_start_date', 'registration_end_date', 'visual', 'report'];
 
     public function challenges()
     {
