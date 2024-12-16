@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Competition;
 use Illuminate\Database\Seeder;
 use App\Models\Challenge;
 
@@ -9,14 +10,13 @@ class ChallengeSeeder extends Seeder
 {
     public function run()
     {
-        $challenges = [
-            ['letter' => 'A', 'points' => 100, 'pdf_path' => 'pdfs/challenge_A.pdf', 'competition_id' => 1],
-            ['letter' => 'B', 'points' => 200, 'pdf_path' => 'pdfs/challenge_B.pdf', 'competition_id' => 1],
-            ['letter' => 'C', 'points' => 300, 'pdf_path' => 'pdfs/challenge_C.pdf', 'competition_id' => 1],
-        ];
+        $competitions = Competition::all();
 
-        foreach ($challenges as $challenge) {
-            Challenge::create($challenge);
+        // Crée des challenges et les associe à une compétition
+        foreach ($competitions as $competition) {
+            Challenge::factory()->count(5)->create([
+                'id_competition' => $competition->id,
+            ]);
         }
     }
 }
