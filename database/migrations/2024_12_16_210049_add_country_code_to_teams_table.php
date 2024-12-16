@@ -11,15 +11,15 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('challenges', function (Blueprint $table) {
-            $table->foreignId('competition_id')->constrained()->onDelete('cascade');
+        Schema::table('teams', function (Blueprint $table) {
+            $table->string('country_code', 2)->nullable();
         });
     }
 
     public function down()
     {
-        Schema::table('challenges', function (Blueprint $table) {
-            $table->dropColumn('competition_id');
+        Schema::table('teams', function (Blueprint $table) {
+            $table->dropColumn('country_code');
         });
     }
 };

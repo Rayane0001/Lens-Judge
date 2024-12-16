@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Competition extends Model
 {
@@ -12,9 +13,15 @@ class Competition extends Model
     // Les colonnes modifiables
     protected $fillable = ['name', 'description', 'start_date', 'end_date'];
 
-    public function challenges()
+    public function challenges(): HasMany
     {
         return $this->hasMany(Challenge::class);
+    }
+
+    // Définir la relation avec les équipes
+    public function teams(): HasMany
+    {
+        return $this->hasMany(Team::class);
     }
 }
 

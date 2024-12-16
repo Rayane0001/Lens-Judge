@@ -9,13 +9,9 @@ return new class extends Migration {
     {
         Schema::create('teams', function (Blueprint $table) {
             $table->id();
-            $table->string('name'); // Nom de l'équipe
-            $table->string('university'); // Université
-            $table->text('description')->nullable(); // Description optionnelle
-            $table->string('visual')->nullable(); // Logo ou image de l'équipe
-            $table->timestamp('creation_date')->nullable(); // Date de création
-            $table->foreignId('competition_id')->constrained('competitions')->onDelete('cascade'); // Compétition associée
-            $table->foreignId('coach_id')->constrained('users')->onDelete('cascade'); // Coach (utilisateur)
+            $table->string('name');
+            $table->integer('score')->default(0); // Ajoute cette ligne
+            $table->foreignId('competition_id')->constrained()->onDelete('cascade'); // Ajoute cette ligne pour la clé étrangère
             $table->timestamps();
         });
     }

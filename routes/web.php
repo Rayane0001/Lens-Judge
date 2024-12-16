@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Models\Competition;
 use App\Http\Controllers\LeaderboardController;
+use App\Http\Controllers\ProblemController;
 
 /**
  * Routes pour les pages statiques
@@ -135,11 +136,15 @@ Route::post('/competition/{id}/submit', function (Request $request, $id) {
     return back()->with('success', 'Votre solution a été envoyée avec succès !');
 })->name('submission.store');
 
-Route::get('/leaderboard', [LeaderboardController::class, 'index']);
-
+Route::get('/leaderboard', [LeaderboardController::class, 'index'])->name('leaderboard.index');
 Route::get('/dashboard', function () {
     return view('dashboard'); // Ensure that the `dashboard` view exists
 })->middleware('auth')->name('dashboard.index');
 
 Route::get('/competitions', [CompetitionController::class, 'index']);
 Route::get('/competitions/{id}', [CompetitionController::class, 'show']);
+Route::get('/competition/{competitionId}', [CompetitionController::class, 'show']);
+
+Route::get('/teams/{id}', 'TeamController@show')->name('teams.show');
+
+Route::get('/problems/{id}', [ProblemController::class, 'show'])->name('problems.show');

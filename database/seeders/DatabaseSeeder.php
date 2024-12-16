@@ -12,6 +12,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Supprimer toutes les anciennes données des utilisateurs
+        \App\Models\User::truncate();
+
         // Création d'un utilisateur de test
         User::factory()->create([
             'name' => 'Test User',
@@ -21,9 +24,8 @@ class DatabaseSeeder extends Seeder
 
         // Appel des autres seeders
         $this->call([
-//            TeamSeeder::class,
-//            TestSeeder::class, // S'assurer que ce seeder existe bien
             CompetitionSeeder::class, // Ajout du CompetitionSeeder
+            LeaderboardSeeder::class, // Ajout du LeaderboardSeeder
         ]);
     }
 }
