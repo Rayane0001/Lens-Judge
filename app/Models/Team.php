@@ -55,7 +55,7 @@ class Team extends Model
    */
   public function submissions(): HasMany
   {
-    return $this->hasMany(Submission::class, 'team_id');
+    return $this->hasMany(Submission::class, 'id_team');
   }
 
   public function uploadVisual($file)

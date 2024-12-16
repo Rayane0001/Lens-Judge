@@ -15,10 +15,11 @@ class TeamSeeder extends Seeder
      */
     public function run(): void
     {
-        Team::factory()->count(10)->make();
+        Team::factory()->count(10)->create();
         $teams = Team::all();
         foreach ($teams as $team) {
             $team->coach()->associate(User::query()->inRandomOrder()->first());
+            $team->save();
         }
     }
 }

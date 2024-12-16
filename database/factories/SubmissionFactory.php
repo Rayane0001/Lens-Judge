@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\Challenge;
 use App\Models\Submission;
 use App\Models\Team;
+use App\Models\Test;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,7 +21,7 @@ class SubmissionFactory extends Factory
     public function definition(): array
     {
         $team = Team::query()->inRandomOrder()->first();
-        $challenge = Challenge::query()->inRandomOrder()->first();
+        $challenge = Test::query()->inRandomOrder()->first();
 
         return [
             'id_team' => $team->id,
