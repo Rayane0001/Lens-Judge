@@ -12,8 +12,11 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->text('description');
-            $table->dateTime('start_date');
-            $table->dateTime('end_date'); // Inclure cette colonne ici
+            $table->dateTime('registration_start_date');
+            $table->dateTime('registration_end_date');
+            $table->dateTime('competition_date');
+            $table->string('visual');
+            $table->string('report');
             $table->timestamps();
         });
     }

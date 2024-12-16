@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\DiscussionThread;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -26,6 +27,12 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CompetitionSeeder::class, // Ajout du CompetitionSeeder
             LeaderboardSeeder::class, // Ajout du LeaderboardSeeder
+            UserSeeder::class,
+            TeamSeeder::class,
+            ComposeSeeder::class,
+            ChallengeSeeder::class,
+            DiscussionThreadSeeder::class,
+            SubmissionSeeder::class,
         ]);
     }
 }

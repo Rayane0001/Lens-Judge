@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class DiscussionThread extends Model
 {
+    use HasFactory;
 
     // Define the attributes that are mass assignable
     protected $fillable = [
@@ -17,7 +19,7 @@ class DiscussionThread extends Model
     // Casts the attributes to their respective data types
     protected $casts = [
         'name' => 'string',
-        'title' => 'String',
+        'title' => 'string',
         'date_creation' => 'datetime',
 
     ];

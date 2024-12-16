@@ -33,4 +33,10 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    // Définir la relation many-to-many avec User
+    public function team()
+    {
+        return $this->belongsToMany(Team::class, 'compose', 'id_user', 'id_team');
+    }
 }
