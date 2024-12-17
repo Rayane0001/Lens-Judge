@@ -1,7 +1,7 @@
 @extends('layouts.layout')
 
 @section('content')
-    <div class="container">
+    <div class="container mr-5 p-5">
         <div class="alert alert-success" role="alert">
             <h2>Message envoyé</h2>
             <p>Merci pour votre message, <strong>{{ $data['name'] }}</strong>.</p>
@@ -10,3 +10,4 @@
         </div>
     </div>
 @endsection
+zezsezez
