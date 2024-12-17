@@ -35,7 +35,7 @@ class LeaderboardSeeder extends Seeder
             $teamId = DB::table('teams')->insertGetId([
                 'name' => $team['name'],
                 'score' => $team['score'],
-                'competition_id' => $competition->id, // Association à la compétition
+                'id_competition' => $competition->id, // Association à la compétition
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
