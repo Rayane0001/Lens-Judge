@@ -3,7 +3,8 @@
 @section('title', 'Soumettre une solution')
 
 @section('content')
-    <h1>Soumettre une solution pour {{ $competition->name }}</h1>
+    <h1>Soumettre une solu
+        tion pour {{ $competition->name }}</h1>
     <form action="{{ route('competitions.submit', $competition->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         <label for="file">Fichier :</label>

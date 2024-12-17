@@ -19,7 +19,7 @@ class TeamFactory extends Factory
         'visuel' => $this->faker->imageUrl(640, 480, 'team', true, 'Faker'),
         'creation_date' => $this->faker->dateTimeBetween('-1 year', 'now'),
         'id_coach' => 1,
-        'id_competition' => Competition::factory(),
+        'id_competition' => 1,
     ];
   }
 }

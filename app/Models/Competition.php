@@ -15,13 +15,15 @@ class Competition extends Model
 
     public function challenges(): HasMany
     {
-        return $this->hasMany(Challenge::class);
+        return $this->hasMany(Challenge::class, 'id');
     }
 
-    // Définir la relation avec les équipes
-    public function teams(): HasMany
-    {
-        return $this->hasMany(Team::class);
-    }
+  /**
+   * Relation avec les équipes (Team).
+   */
+  public function teams(): HasMany
+  {
+    return $this->hasMany(Team::class, 'id_competition'); // Clé étrangère explicite
+  }
 }
 
