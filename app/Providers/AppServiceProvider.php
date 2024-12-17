@@ -3,6 +3,9 @@
 // App/Providers/AppServiceProvider.php
 namespace App\Providers;
 
+use App\Models\Team;
+use App\Repositories\ITeamRepository;
+use App\Repositories\TeamRepository;
 use Illuminate\Support\ServiceProvider;
 use App\Repositories\ICompetitionRepository;
 use App\Repositories\CompetitionRepository;
@@ -17,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->bind(ICompetitionRepository::class, CompetitionRepository::class);
+        $this->app->bind(ITeamRepository::class, TeamRepository::class);
     }
 
     /**

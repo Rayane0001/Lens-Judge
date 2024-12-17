@@ -10,105 +10,108 @@ use Illuminate\Support\Facades\Gate;
 class TeamController extends Controller
 {
     /**
-     * Affiche les informations d'une équipe spécifique.
+     * Create a new controller instance.
+     *
+     * @param  \App\Repositories\ITeamRepository  $teamRepo
+     * @return void
      */
-    public function show($competitionId, $teamId)
+    public function __construct(private ITeamRepository $teamRepo) {}
+
+    /**
+     * Display a listing of the teams for a specific competition.
+     *
+     * @param  int  $id
+     * @return \Illuminate\View\View
+     */
+    public function index(int $id)
     {
-        $competition = Competition::findOrFail($competitionId);
-        $team = Team::with('participants')->findOrFail($teamId);
-
-        // Vérifie si l'utilisateur peut voir les détails de l'équipe
-        if (Gate::denies('view-team', $team)) {
-            abort(403, 'Vous n\'avez pas accès aux détails de cette équipe.');
-        }
-
-        return view('teams.show', compact('competition', 'team'));
+        $teams = $this->teamRepo->getTeams($id); // Using the repository to fetch teams
+        return view('competitions.teams.index', compact('teams')); // Returning the view with teams
     }
 
     /**
-     * Affiche la liste des équipes pour une compétition spécifique.
+     * Display the specified team.
+     *
+     * @param  int  $id
+     * @return \Illuminate\View\View
      */
-    public function index($competitionId)
+    public function show(int $id)
     {
-        $competition = Competition::findOrFail($competitionId);
-        $teams = $competition->teams()->with('challenges')->get();
-
-        return view('teams.index', compact('competition', 'teams'));
+        $team = $this->teamRepo->getTeamById($id); // Fetching a single team by ID
+        return view('competitions.teams.show', compact('team')); // Returning the view with the team details
     }
 
     /**
-     * Affiche les détails de l'équipe, avec des options selon le rôle de l'utilisateur connecté.
+     * Show the form for creating a new team.
+     *
+     * @return \Illuminate\View\View
      */
-    public function showTeamDetails($teamId)
+    public function create()
     {
-        $team = Team::findOrFail($teamId);
-        $user = auth()->user(); // Récupère l'utilisateur connecté
-
-        // Vérifie le rôle de l'utilisateur
-        if ($user->isAdmin()) {
-            $role = 'admin';
-        } elseif ($user->isCoach()) {
-            $role = 'coach';
-        } elseif ($user->isContestant()) {
-            $role = 'contestant';
-        } else {
-            $role = 'spectator';
-        }
-
-        return view('teams.details', compact('team', 'user', 'role'));
+        return view('competitions.teams.create'); // Returning the view to create a new team
     }
 
     /**
-     * Affiche le formulaire de création d'une équipe (accessible uniquement aux admins et coaches).
+     * Store a newly created team in the database.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\RedirectResponse
      */
-    public function create($competitionId)
+    public function store(Request $request)
     {
-        $competition = Competition::findOrFail($competitionId);
-
-        // Vérifie si l'utilisateur est un administrateur ou un coach
-        if (Gate::denies('create-team', $competition)) {
-            abort(403, 'Accès interdit');
-        }
-
-        return view('teams.create', compact('competition'));
-    }
-
-    /**
-     * Enregistre une nouvelle équipe dans la base de données.
-     */
-    public function store(Request $request, $competitionId)
-    {
-        $competition = Competition::findOrFail($competitionId);
-
-        // Validation des données
-        $validated = $request->validate([
+        $data = $request->validate([
             'name' => 'required|string|max:255',
-            'country_code' => 'required|string|size:2',
+            'description' => 'nullable|string',
+            // Add other validation rules as needed
         ]);
 
-        // Création de l'équipe
-        $team = new Team($validated);
-        $team->competition_id = $competition->id;
-        $team->save();
+        $this->teamRepo->createTeam($data); // Creating the team using the repository
 
-        return redirect()->route('teams.index', $competition->id)
-            ->with('success', 'Équipe créée avec succès.');
+        return redirect()->route('competitions.teams.index')->with('success', 'Team created successfully!');
     }
 
     /**
-     * Affiche le formulaire d'édition d'une équipe (accessible uniquement aux admins et coaches).
+     * Show the form for editing the specified team.
+     *
+     * @param  int  $id
+     * @return \Illuminate\View\View
      */
-    public function edit($competitionId, $teamId)
+    public function edit(int $id)
     {
-        $team = Team::findOrFail($teamId);
+        $team = $this->teamRepo->getTeamById($id); // Fetching the team for editing
+        return view('competitions.teams.edit', compact('team')); // Returning the edit view with the team
+    }
 
-        // Assurer que l'utilisateur est admin
-        if (auth()->user()->role != 'admin') {
-            return redirect()->route('teams.show', [$competitionId, $teamId])
-                ->with('error', 'Vous n\'avez pas les permissions nécessaires pour modifier cette équipe.');
-        }
+    /**
+     * Update the specified team in the database.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function update(Request $request, int $id)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
 
-        return view('teams.edit', compact('team'));
+        $this->teamRepo->updateTeam($id, $data);
+
+        return redirect()->route('competitions.teams.show', $id)->with('success', 'Team updated successfully!');
+    }
+
+    /**
+     * Remove the specified team from the database.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function destroy(int $id)
+    {
+        $this->teamRepo->deleteTeam($id);
+
+        return redirect()->route('competitions.teams.index')->with('success', 'Team deleted successfully!');
     }
 
 
