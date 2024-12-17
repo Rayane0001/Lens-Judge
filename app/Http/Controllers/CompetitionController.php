@@ -2,68 +2,47 @@
 
 namespace App\Http\Controllers;
 
-use App\Repositories\ICompetitionRepository;
+use App\Models\Competition; // Assurez-vous d'importer le modèle Competition
 use Illuminate\Http\Request;
 
 class CompetitionController extends Controller
 {
+    /**
+     * Afficher la compétition spécifique avec ses équipes et leurs données.
+     */
+    public function show(string $competitionId)
+    {
+        // Récupérer la compétition spécifique avec ses équipes et leurs données
+        $competition = Competition::with([
+            'teams' => function($query) {
+                $query->with(['problems' => function($query) {
+                    $query->select('number', 'tries', 'time', 'solved', 'score');
+                }]);
+            }
+        ])->findOrFail($competitionId);
 
-    public function __construct(private ICompetitionRepository $competitionRepository) {}
+        // Formater les données de l'équipe et des problèmes
+        $teams = $competition->teams->map(function($team) {
+            $team->solved_count = $team->problems->where('solved', true)->count();
+            $team->score = $team->problems->sum('score');
+            $team->is_solved = $team->solved_count > 0;
+            return $team;
+        });
+
+        // Retourner la vue avec la compétition et les données du leaderboard
+        // Assurez-vous que la vue `competitions.show` existe
+        return view('competitions.show', compact('competition', 'teams'));
+    }
 
     /**
-     * Display a listing of the resource.
+     * Afficher toutes les compétitions.
      */
     public function index()
     {
-        $competitions = $this->competitionRepository->all();
-        return view('competitions', compact('competitions'));
-    }
+        // Récupérer toutes les compétitions
+        $competitions = Competition::all();
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        // Passer la variable à la vue
+        return view('competitions.index', compact('competitions'));
     }
 }
