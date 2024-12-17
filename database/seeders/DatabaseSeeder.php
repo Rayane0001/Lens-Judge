@@ -3,7 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\DiscussionThread;
+use App\Models\Test;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -13,15 +14,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-
-      $this->call([
-          TeamSeeder::class,
-      ]);
+        $this->call(CompetitionSeeder::class);
+        $this->call(UserSeeder::class);
+        $this->call(TeamSeeder::class);
+        $this->call(ComposeSeeder::class);
+        $this->call(ChallengeSeeder::class);
+        $this->call(DiscussionThreadSeeder::class);
+        $this->call(TestSeeder::class);
+        $this->call(SubmissionSeeder::class);
+        $this->call(MessageSeeder::class);
+        $this->call(ScoreSeeder::class);
     }
 }

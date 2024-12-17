@@ -4,90 +4,66 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Team extends Model
 {
-  use HasFactory;
+    use HasFactory;
 
-  protected $table = 'teams';
+    protected $table = 'teams';
 
-  protected $fillable = [
-      'nom',
-      'description',
-      'visual',
-      'creation_date',
-      'competition_id',
-      'coach_id',
-  ];
+    protected $fillable = [
+        'name',
+        'description',
+        'visuel',
+        'creation_date',
+        'id_competition',
+        'id_coach',
+    ];
 
-  protected $dates = ['date_creation', 'created_at', 'updated_at'];
+    protected $dates = ['creation_date'];
 
-  /**
-   * The members of the team (including the coach).
-   */
-  public function members(): HasMany
-  {
-    return $this->hasMany(User::class, 'equipe_id');
-  }
-
-  /**
-   * The coach of the team.
-   */
-  public function coach(): BelongsTo
-  {
-    return $this->belongsTo(User::class, 'coach_id');
-  }
-
-  /**
-   * The competition this team is part of.
-   */
-  public function competition(): BelongsTo
-  {
-    return $this->belongsTo(Competition::class, 'competition_id');
-  }
-
-  /**
-   * The submissions made by the team.
-   */
-  public function submissions(): HasMany
-  {
-    return $this->hasMany(Submission::class, 'team_id');
-  }
-
-  public function uploadVisual($file)
-  {
-    if ($this->visual) {
-      Storage::delete($this->visual);
+    public function members(): HasMany
+    {
+        return $this->hasMany(User::class, 'id_team');
     }
 
-    // Store the new file and return its path
-    return $file->store('visuals', 'public');
-  }
+    public function coach(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'id_coach');
+    }
 
-  /**
-   * Delete the associated visuel file when the team is deleted.
-   */
-  protected static function boot(): void
-  {
-    parent::boot();
+    public function submissions(): HasMany
+    {
+        return $this->hasMany(Submission::class, 'id_team');
+    }
 
-    static::deleting(function ($equipe) {
-      if ($equipe->visuel) {
-        Storage::delete($equipe->visuel);
+    public function competition(): BelongsTo
+    {
+        return $this->belongsTo(Competition::class, 'id_competition');
+    }
+
+
+    public function challenges(): HasMany
+    {
+        return $this->hasMany(Challenge::class);
+    }
+
+      /**
+       * Relation avec les scores (Score).
+       */
+      public function scores(): HasMany
+      {
+        return $this->hasMany(Score::class, 'id_team'); // Clé étrangère explicite
       }
-    });
-  }
 
-  /**
-   * Check if a team has reached its member limit.
-   *
-   * @return bool
-   */
-  public function isFull(): bool
-  {
-    return $this->members()->count() >= 4;
-  }
+    public function getTotalScoreAttribute()
+    {
+        $score = 0;
+        foreach($this->scores as $s){
+            $score += $s->value;
+        }
+        return $score;
+    }
 }

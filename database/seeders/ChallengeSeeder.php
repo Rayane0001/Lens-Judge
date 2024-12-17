@@ -2,16 +2,21 @@
 
 namespace Database\Seeders;
 
-use App\Models\Challenge;
+use App\Models\Competition;
 use Illuminate\Database\Seeder;
+use App\Models\Challenge;
 
 class ChallengeSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
+    public function run()
     {
-        Challenge::factory(10)->create();
+        $competitions = Competition::all();
+
+        // Create challenges and associate them with a competition
+        foreach ($competitions as $competition) {
+            Challenge::factory()->count(5)->create([
+                'id_competition' => $competition->id,
+            ]);
+        }
     }
 }

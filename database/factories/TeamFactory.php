@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Challenge;
 use App\Models\Team;
 use App\Models\Competition;
 use App\Models\User;
@@ -13,13 +14,17 @@ class TeamFactory extends Factory
 
   public function definition(): array
   {
-    return [
-        'nom' => $this->faker->unique()->company,
+      $competition = Competition::query()->inRandomOrder()->first();
+
+
+      return [
+        'name' => $this->faker->unique()->company,
         'description' => $this->faker->paragraph,
-        'visual' => $this->faker->imageUrl(640, 480, 'team', true, 'Faker'),
-        'date_creation' => $this->faker->dateTimeBetween('-1 year', 'now'),
-        'competition_id' => Competition::factory(),
-        'coach_id' => User::factory(),
+        'visuel' => $this->faker->imageUrl(640, 480, 'teams', true, 'Faker'),
+        'creation_date' => $this->faker->dateTimeBetween('-1 year', 'now'),
+        'country_code' => $this->faker->countryCode,
+        'id_coach' => 1,
+        'id_competition' => $competition,
     ];
   }
 }

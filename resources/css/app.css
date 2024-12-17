@@ -1,3 +1,232 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Global styles */
+body, html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main content (takes up the remaining space) */
+main {
+    flex: 1;
+}
+
+/* Footer style */
+footer {
+    background-color: #343a40;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Specific styles for the competition list page */
+
+/* Title spacing */
+h1.my-4 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* Challenge table */
+.table th, .table td {
+    vertical-align: middle;
+}
+
+/* Spacing for buttons (create, edit, delete) */
+.btn-sm {
+    padding: 5px 10px;
+}
+
+/* Margins and spacing for the modal */
+.modal-header {
+    background-color: #007bff;
+    color: white;
+}
+
+.modal-footer {
+    text-align: center;
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 1.5rem;
+}
+
+/* Form in modals */
+.modal-body .form-label {
+    font-weight: bold;
+}
+
+.modal-body .form-control {
+    border-radius: 8px;
+}
+
+/* Create and edit button */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+}
+
+/* Delete button */
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+/* Style for alerts and errors (if necessary) */
+.alert {
+    margin-top: 20px;
+}
+
+/* Modal close buttons */
+.btn-close {
+    background-color: transparent;
+    border: none;
+}
+
+/* Page title */
+h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Form style */
+form {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Form fields */
+form label {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+form textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+/* Submit button */
+form button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #0056b3;
+}
+
+/* Alert styles for errors */
+.errors {
+    color: #dc3545;
+    margin-bottom: 20px;
+}
+
+.errors p {
+    font-size: 0.875rem;
+}
+
+.table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.table th, .table td {
+    text-align: center;
+    padding: 10px;
+}
+
+.table th {
+    background-color: #f2f2f2;
+}
+
+.table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.leaderboard-row {
+    font-weight: bold;
+}
+
+.leaderboard-row td {
+    vertical-align: middle;
+    text-align: center;
+}
+
+table img {
+    width: 20px;
+    height: 15px;
+    margin-right: 5px;
+}
+
+td {
+    padding: 8px;
+}
+
+td[style*="darkgreen"] {
+    color: white;
+    background-color: darkgreen;
+}
+
+td[style*="green"] {
+    color: white;
+    background-color: green;
+}
+
+td[style*="red"] {
+    color: white;
+    background-color: red;
+}
+
+.text-orange {
+    color: #cd7f32 !important;
+}
+
+.bg-success-light {
+    background-color: #a8e6a3 !important;
+}
