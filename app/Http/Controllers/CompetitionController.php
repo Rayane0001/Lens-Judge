@@ -13,10 +13,10 @@ class CompetitionController extends Controller
      */
     public function show(string $idCompetition)
     {
-        // Récupérer la compétition avec ses équipes
+        // Retrieve the competition with its teams and challenges
         $competition = Competition::with(['teams'])
             ->with(['challenges' => function ($query) use ($idCompetition) {
-                // Récupérer uniquement les colonnes nécessaires pour les challenges
+                // Retrieve only the necessary columns for the challenges
                 $query->select('id', 'number', 'tries', 'time', 'is_correct', 'score', 'id_competition')
                     ->where('id_competition', $idCompetition);
             }])
@@ -24,24 +24,24 @@ class CompetitionController extends Controller
 
         $user = auth()->user();
 
-        // Vérifie si l'utilisateur est authentifié
+        // Check if the user is authenticated
         if (!$user) {
-            abort(403, 'Accès interdit');
+            abort(403, 'Access denied');
         }
 
-        // Vérifie si l'utilisateur est admin, coach ou participant
+        // Check if the user is admin, coach, or participant
         if (!in_array($user->role, ['admin', 'coach', 'participant'])) {
-            abort(403, 'Accès interdit');
+            abort(403, 'Access denied');
         }
 
-        // Préparation des données des équipes
+        // Prepare the data for the teams
         $teams = $competition->teams->map(function ($team) {
             $team->solved_count = $team->submissions->where('is_correct', 1)->count();
             $team->score = $team->getTotalScoreAttribute();
             return $team;
         })->sortByDesc('score')->values();
 
-        // Ajouter les noms des problèmes
+        // Add the names of the problems
         $challengeNames = [
             'prob-AccessPoints.pdf',
             'prob-BrexitNegotiations.pdf',
@@ -53,7 +53,7 @@ class CompetitionController extends Controller
         // Define the $challenge variable (example: get the first challenge)
         $challenge = $competition->challenges->first();
 
-        // Passer les données à la vue
+        // Pass the data to the view
         return view('competitions.show', compact('competition', 'teams', 'challengeNames', 'challenge'));
     }
 

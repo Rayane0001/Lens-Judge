@@ -6,6 +6,9 @@ use Illuminate\Database\Seeder;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * The UserSeeder class seeds the database with User data.
+ */
 class UserSeeder extends Seeder
 {
     /**
@@ -15,6 +18,7 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
+        // Create a specific admin user
         User::create([
             'name' => 'RayaneGod',
             'email' => 'rayane.god@example.com',
@@ -22,6 +26,7 @@ class UserSeeder extends Seeder
             'role' => 'admin',
         ]);
 
+        // Create a specific coach user
         User::create([
             'name' => 'RayaneDob',
             'email' => 'rayane.dob@example.com',
@@ -29,6 +34,7 @@ class UserSeeder extends Seeder
             'role' => 'coach',
         ]);
 
+        // Create a specific contestant user
         User::create([
             'name' => 'RayaneLol',
             'email' => 'rayane.lol@example.com',
