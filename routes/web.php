@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\CompetitionController;
 use App\Http\Controllers\SubmissionController;
+use App\Models\Competition;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -12,7 +13,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RankingController;
 
 Route::get('/', function () {
-    return view('home', ['competitions' => ['Compétition 1', 'Compétition 2']]);
+    $competitions = Competition::all();
+    return view('home', ['competitions' => $competitions]);
 })->name('home');
 
 Route::get('/a-propos', function () {
