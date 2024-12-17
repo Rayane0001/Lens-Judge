@@ -44,31 +44,26 @@ class Team extends Model
         return $this->belongsTo(Competition::class, 'id_competition');
     }
 
+
     public function challenges(): HasMany
     {
         return $this->hasMany(Challenge::class);
     }
 
-    /**
-     * Calcule le score total d'une équipe.
-     */
+      /**
+       * Relation avec les scores (Score).
+       */
+      public function scores(): HasMany
+      {
+        return $this->hasMany(Score::class, 'id_team'); // Clé étrangère explicite
+      }
+
     public function getTotalScoreAttribute()
     {
-        return $this->submissions->sum('solution'); // Remplacez `solution` par la colonne réelle du score.
+        $score = 0;
+        foreach($this->scores as $s){
+            $score += $s->value;
+        }
+        return $score;
     }
-
-    /**
-     * Compte le nombre de problèmes résolus.
-     */
-    public function getSolvedProblemsCountAttribute()
-    {
-        return $this->submissions->where('is_correct', true)->count();
-    }
-  /**
-   * Relation avec les scores (Score).
-   */
-  public function scores(): HasMany
-  {
-    return $this->hasMany(Score::class, 'id_team'); // Clé étrangère explicite
-  }
 }
