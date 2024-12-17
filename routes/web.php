@@ -82,10 +82,10 @@ Route::middleware('auth')->group(function () {
 /* page CRUD */
 
 // Route pour afficher toutes les compétitions
-Route::get('/competitions', [CompetitionController::class, 'index'])->name('competitions.index');
+Route::get('/competitions/{id}', [CompetitionController::class, 'show'])->name('competitions.show');
+Route::get('/competitions/{id}/edit', [CompetitionController::class, 'edit'])->name('competitions.edit');
+Route::get('/competitions/{id}/destroy', [CompetitionController::class, 'destroy'])->name('competitions.destroy');
 
-// Route pour afficher une compétition spécifique et ses détails
-Route::get('/competitions/{competition}', [CompetitionController::class, 'show'])->name('competitions.show');
 
 // Route pour afficher le classement d'une compétition
 Route::get('/competitions/{competition}/ranking', [RankingController::class, 'index'])->name('competitions.ranking');
@@ -97,7 +97,7 @@ Route::get('/competitions/{competition}/challenges/{challenge}', [ChallengeContr
 Route::post('/competitions/{competition}/challenges/{challenge}/submit', [SubmissionController::class, 'store'])->name('competitions.challenges.submit');
 
 /* thread */
-Route::get('/thread-discussions/{id}', [DiscussionThreadController::class, 'index']);
+Route::get('/thread-discussions/{id}', [DiscussionThreadController::class, 'index'])->name('thread');
 
 /* team */
 // Display the list of teams
@@ -116,10 +116,10 @@ Route::post('/teams', [TeamController::class, 'store'])->name('teams.store');
 Route::get('/teams/{id}/edit', [TeamController::class, 'edit'])->name('teams.edit');
 
 // Update a specific team
-Route::put('/teams/{id}', [TeamController::class, 'update'])->name('teams.update');
+Route::put('/teams/{id}/update', [TeamController::class, 'update'])->name('teams.update');
 
 // Delete a specific team
-Route::delete('/teams/{id}', [TeamController::class, 'destroy'])->name('teams.destroy');
+Route::delete('/teams/{id}/destroy', [TeamController::class, 'destroy'])->name('teams.destroy');
 
 // Routes réservées aux admins
 Route::middleware(['auth', 'role:admin'])->group(function () {
