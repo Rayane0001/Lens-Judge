@@ -34,16 +34,8 @@
                         </thead>
                         <tbody>
                         @foreach($teams as $index => $team)
-                            @php
-                                $rankColor = match(true) {
-                                    $index + 1 <= 4 => 'text-warning',
-                                    $index + 1 <= 8 => 'text-secondary',
-                                    $index + 1 <= 12 => 'text-orange',
-                                    default => 'text-white',
-                                };
-                            @endphp
                             <tr>
-                                <td class="{{ $rankColor }}">{{ $index + 1 }}</td>
+                                <td class="{{ $index + 1 <= 4 ? 'text-warning' : 'text-white' }}">{{ $index + 1 }}</td>
                                 <td>
                                     <a href="{{ route('teams.show', [$competition->id, $team->id]) }}" class="text-decoration-none">
                                         {{ $team->name }}
@@ -52,7 +44,7 @@
                                 <td>{{ $team->score }}</td>
                                 @foreach($team->problems as $problem)
                                     <td style="background-color: {{ $problem->solved ? 'green' : 'red' }}">
-                                        {{ $problem->score }} ({{ $problem->tries }} tries)
+                                        {{ $problem->score ?? '-' }}
                                     </td>
                                 @endforeach
                             </tr>

@@ -70,16 +70,11 @@ Route::post('/logout', function (Request $request) {
     return redirect()->route('home');
 })->name('logout');
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
-
 Route::middleware('auth')->group(function () {
-  Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
-  Route::get('/dashboard/edit', [DashboardController::class, 'edit'])->name('dashboard.edit');
-  Route::post('/dashboard/update', [DashboardController::class, 'update'])->name('dashboard.update');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
+    Route::get('/dashboard/edit', [DashboardController::class, 'edit'])->name('dashboard.edit');
+    Route::post('/dashboard/update', [DashboardController::class, 'update'])->name('dashboard.update');
 });
-
-
-/* page CRUD */
 
 // Route pour afficher toutes les compétitions
 Route::get('/competitions', [CompetitionController::class, 'index'])->name('competitions.index');
@@ -95,3 +90,13 @@ Route::get('/competitions/{competition}/challenges/{challenge}', [ChallengeContr
 
 // Route pour soumettre une réponse pour un challenge
 Route::post('/competitions/{competition}/challenges/{challenge}/submit', [SubmissionController::class, 'store'])->name('competitions.challenges.submit');
+
+// Routes réservées aux admins
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/competitions', [CompetitionController::class, 'adminIndex'])->name('admin.competitions.index');
+    Route::get('/admin/competitions/create', [CompetitionController::class, 'create'])->name('admin.competitions.create');
+    Route::post('/admin/competitions', [CompetitionController::class, 'store'])->name('admin.competitions.store');
+    Route::get('/admin/competitions/{id}/edit', [CompetitionController::class, 'edit'])->name('admin.competitions.edit');
+    Route::put('/admin/competitions/{id}', [CompetitionController::class, 'update'])->name('admin.competitions.update');
+    Route::delete('/admin/competitions/{id}', [CompetitionController::class, 'destroy'])->name('admin.competitions.destroy');
+});

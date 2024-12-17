@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Competition;
+use App\Models\Submission;
 use App\Models\Team;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -22,18 +23,24 @@ class CompetitionController extends Controller
             }
         ])->findOrFail($idCompetition);
 
-        // Vérifier si l'utilisateur a l'autorisation de voir la compétition
-        if (Gate::denies('view-competition', $competition)) {
+        $user = auth()->user();
+
+        // Vérifie si l'utilisateur est authentifié
+        if (!$user) {
             abort(403, 'Accès interdit');
         }
 
-        // Formater les données de l'équipe et des problèmes
+        // Vérifie si l'utilisateur est admin, coach ou participant
+        if (!in_array($user->role, ['admin', 'coach', 'participant'])) {
+            abort(403, 'Accès interdit');
+        }
+
+        // Préparation des données pour le leaderboard
         $teams = $competition->teams->map(function($team) {
             $team->solved_count = $team->problems->where('solved', true)->count();
             $team->score = $team->problems->sum('score');
-            $team->is_solved = $team->solved_count > 0;
             return $team;
-        });
+        })->sortByDesc('score')->values();
 
         return view('competitions.show', compact('competition', 'teams'));
     }
@@ -60,6 +67,21 @@ class CompetitionController extends Controller
         $competitions = $competitionsQuery->get();
 
         return view('competitions.index', compact('competitions', 'startDate', 'endDate'));
+    }
+
+    public function showLeaderboard($competitionId)
+    {
+        $competition = Competition::findOrFail($competitionId);
+
+        // Exemple de logique pour récupérer les classements
+        $leaderboard = Submission::where('competition_id', $competitionId)
+            ->selectRaw('team_id, SUM(points) as total_points')
+            ->groupBy('team_id')
+            ->orderByDesc('total_points')
+            ->with('team') // Si une relation existe entre Submission et Team
+            ->get();
+
+        return view('leaderboard.index', compact('competition', 'leaderboard'));
     }
 
     /**
