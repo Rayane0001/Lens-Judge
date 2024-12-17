@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Repositories\IRecetteRepository;
-use App\Repositories\ITeamRepository;
+use App\Models\Team;
+use App\Models\Competition;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class TeamController extends Controller
 {
@@ -112,4 +113,54 @@ class TeamController extends Controller
 
         return redirect()->route('competitions.teams.index')->with('success', 'Team deleted successfully!');
     }
+
+
+    /**
+     * Met à jour une équipe dans la base de données.
+     */
+    public function update(Request $request, $competitionId, $teamId)
+    {
+        $competition = Competition::findOrFail($competitionId);
+        $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
+
+        // Validation des données
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'country_code' => 'required|string|size:2',
+        ]);
+
+        // Mise à jour des données
+        $team->update($validated);
+
+        return redirect()->route('teams.index', $competition->id)
+            ->with('success', 'Équipe mise à jour avec succès.');
+    }
+
+    /**
+     * Supprime une équipe de la base de données (accessible uniquement aux admins et coaches).
+     */
+    public function destroy($competitionId, $teamId)
+    {
+        $competition = Competition::findOrFail($competitionId);
+        $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
+
+        // Vérifie si l'utilisateur connecté est le coach de l'équipe ou un admin
+        $user = auth()->user();
+        if (Gate::denies('delete-team', $team)) {
+            return redirect()->route('teams.index', $competition->id)
+                ->with('error', 'Vous n\'avez pas l\'autorisation de supprimer cette équipe.');
+        }
+
+        $team->delete();
+
+        return redirect()->route('teams.index', $competition->id)
+            ->with('success', 'Équipe supprimée avec succès.');
+    }
+
+    public function __construct()
+    {
+        // Autoriser tous les utilisateurs admin à gérer les équipes
+        $this->middleware('role:admin')->only(['edit', 'destroy', 'addMember']);
+    }
+
 }

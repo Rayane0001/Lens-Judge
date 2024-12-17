@@ -52,15 +52,4 @@ class Team extends Model
   {
     return $this->hasMany(Score::class, 'id_team'); // Clé étrangère explicite
   }
-
-  // Définir la relation avec les problèmes
-  public function challenges(): HasMany
-  {
-    return $this->hasMany(Challenge::class); // Relation un-à-plusieurs avec les challenges
-  }
-
-  public function problems(): HasMany
-  {
-    return $this->hasMany(Problem::class);
-  }
 }

@@ -18,9 +18,9 @@ class SubmissionController extends Controller
 
         // Créer une soumission
         $submission = new Submission();
-        $submission->team_id = auth()->user()->team_id; // Récupérer l'ID de l'équipe de l'utilisateur
-        $submission->competition_id = $competition->id;
-        $submission->challenge_id = $challenge->id;
+        $submission->id_team = auth()->user()->team_id; // Récupérer l'ID de l'équipe de l'utilisateur
+        $submission->id_competition = $competition->id;
+        $submission->id_challenge = $challenge->id;
         $submission->submission_date = now(); // Date actuelle pour la soumission
         $submission->solution_file = $submission->uploadSolution($request->file('solution_file')); // Stockage du fichier
         $submission->result = 'pending'; // Initialement en attente

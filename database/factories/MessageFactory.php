@@ -26,7 +26,7 @@ class MessageFactory extends Factory
     return [
         'id_user' => User::factory(),
         'id_thread' => DiscussionThread::factory(),
-        'content' => implode(" ", $this->faker->randomElements(['skibidi', 'ohio', 'rizz', 'gyatt', 'bop', 'aura', 'rizzler', 'sigma'], 10, true)),
+        'content' => implode(" ", $this->faker->randomElements(['skibidi', 'ohio', 'rizz', 'gyatt', 'bop', 'aura', 'rizzler', 'sigma', 'goon', 'lock in', 'edge', 'cooked', 'is this real', 'goat', 'diddy', 'alpha', 'beta', 'demure', 'gooner'], 10, true)),
         'date' => $this->faker->date(),
     ];
   }
