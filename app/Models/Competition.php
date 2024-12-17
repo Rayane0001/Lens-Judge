@@ -10,7 +10,6 @@ class Competition extends Model
 {
     use HasFactory;
 
-    // Les colonnes modifiables
     protected $fillable = ['name', 'description', 'registration_start_date', 'registration_end_date', 'visual', 'report'];
 
     public function challenges(): HasMany
@@ -18,12 +17,16 @@ class Competition extends Model
         return $this->hasMany(Challenge::class, 'id');
     }
 
-  /**
-   * Relation avec les équipes (Team).
-   */
-  public function teams(): HasMany
-  {
-    return $this->hasMany(Team::class, 'id_competition'); // Clé étrangère explicite
-  }
-}
+    public function teams(): HasMany
+    {
+        return $this->hasMany(Team::class, 'id_competition');
+    }
 
+    /**
+     * Relation with all submissions via teams.
+     */
+    public function submissions()
+    {
+        return $this->hasManyThrough(Submission::class, Team::class, 'id_competition', 'id_team');
+    }
+}

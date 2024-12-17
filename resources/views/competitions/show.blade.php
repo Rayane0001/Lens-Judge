@@ -27,26 +27,16 @@
                             <th scope="col">Rank</th>
                             <th scope="col">Team</th>
                             <th scope="col">Score</th>
-                            @foreach(range('A', 'K') as $letter)
-                                <th scope="col">{{ $letter }}</th>
-                            @endforeach
+                            <th scope="col">Solved Problems</th>
                         </tr>
                         </thead>
                         <tbody>
                         @foreach($teams as $index => $team)
                             <tr>
-                                <td class="{{ $index + 1 <= 4 ? 'text-warning' : 'text-white' }}">{{ $index + 1 }}</td>
-                                <td>
-                                    <a href="{{ route('teams.show', [$competition->id, $team->id]) }}" class="text-decoration-none">
-                                        {{ $team->name }}
-                                    </a>
-                                </td>
+                                <td>{{ $index + 1 }}</td>
+                                <td>{{ $team->name }}</td>
                                 <td>{{ $team->score }}</td>
-                                @foreach($team->problems as $problem)
-                                    <td style="background-color: {{ $problem->solved ? 'green' : 'red' }}">
-                                        {{ $problem->score ?? '-' }}
-                                    </td>
-                                @endforeach
+                                <td>{{ $team->solved_count }}</td>
                             </tr>
                         @endforeach
                         </tbody>
