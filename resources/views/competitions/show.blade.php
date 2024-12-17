@@ -42,9 +42,9 @@
                                     </a>
                                 </td>
                                 <td>{{ $team->score }}</td>
-                                @foreach($team->problems as $problem)
-                                    <td style="background-color: {{ $problem->solved ? 'green' : 'red' }}">
-                                        {{ $problem->score ?? '-' }}
+                                @foreach($team->submissions as $submission)
+                                    <td style="background-color: {{ $submission->submission ? 'green' : 'red' }}">
+                                        {{ $submission->submission ?? '-' }}
                                     </td>
                                 @endforeach
                             </tr>
