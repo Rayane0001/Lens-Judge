@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 use App\Models\Competition;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\ProblemController;
+use App\Http\Controllers\TeamController;
 
 /**
  * Routes pour les pages statiques
@@ -149,3 +150,14 @@ Route::get('/competition/{competitionId}', [CompetitionController::class, 'show'
 Route::get('/teams/{id}', 'TeamController@show')->name('teams.show');
 
 Route::get('/problems/{id}', [ProblemController::class, 'show'])->name('problems.show');
+
+Route::resource('competitions', CompetitionController::class);
+
+Route::prefix('competitions/{competitionId}/teams')->group(function () {
+    Route::get('/', [TeamController::class, 'index'])->name('teams.index');
+    Route::get('/create', [TeamController::class, 'create'])->name('teams.create');
+    Route::post('/', [TeamController::class, 'store'])->name('teams.store');
+    Route::get('/{teamId}/edit', [TeamController::class, 'edit'])->name('teams.edit');
+    Route::put('/{teamId}', [TeamController::class, 'update'])->name('teams.update');
+    Route::delete('/{teamId}', [TeamController::class, 'destroy'])->name('teams.destroy');
+});

@@ -2,48 +2,98 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Challenge;
-use App\Models\Submission;
+use App\Models\Team;
+use App\Models\Competition;
 use Illuminate\Http\Request;
 
-class ProblemController extends Controller
+class TeamController extends Controller
 {
-    public function show($id)
+    /**
+     * Affiche la liste des équipes pour une compétition spécifique.
+     */
+    public function index($competitionId)
     {
-        // Récupérer les informations du problème
-        $prob = Challenge::findOrFail($id);
+        $competition = Competition::findOrFail($competitionId);
+        $teams = $competition->teams()->with('problems')->get();
 
-        // Statistiques globales pour le problème
-        $totalSubmissions = Submission::where('id_test', $id)->count();
-        $acceptedSubmissions = Submission::where('id_test', $id)->where('is_correct', true)->count();
-
-        // Logique de difficulté (fuzz)
-        $difficulty = $this->mapDifficulty($prob->difficulty_level);
-
-        // Vous pouvez calculer les statistiques ici ou préparer un autre format de graphique
-        // Exemple basique de statistiques sans Chartisan
-        $statistics = [
-            'total' => $totalSubmissions,
-            'accepted' => $acceptedSubmissions,
-            'rejected' => $totalSubmissions - $acceptedSubmissions,
-        ];
-
-        return view('problems.show', [
-            'prob' => $prob,
-            'statistics' => $statistics,
-            'difficulty' => $difficulty,
-        ]);
+        return view('teams.index', compact('competition', 'teams'));
     }
 
-    // Fonction pour mapper les niveaux de difficulté
-    private function mapDifficulty($difficulty)
+    /**
+     * Affiche le formulaire de création d'une équipe.
+     */
+    public function create($competitionId)
     {
-        return match (strtolower($difficulty)) {
-            'very easy' => 1,
-            'easy' => 2,
-            'medium' => 3,
-            'hard' => 4,
-            default => 5,
-        };
+        $competition = Competition::findOrFail($competitionId);
+
+        return view('teams.create', compact('competition'));
+    }
+
+    /**
+     * Enregistre une nouvelle équipe dans la base de données.
+     */
+    public function store(Request $request, $competitionId)
+    {
+        $competition = Competition::findOrFail($competitionId);
+
+        // Validation des données
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'country_code' => 'required|string|size:2',
+        ]);
+
+        // Création de l'équipe
+        $team = new Team($validated);
+        $team->competition_id = $competition->id;
+        $team->save();
+
+        return redirect()->route('teams.index', $competition->id)
+            ->with('success', 'Équipe créée avec succès.');
+    }
+
+    /**
+     * Affiche le formulaire d'édition d'une équipe.
+     */
+    public function edit($competitionId, $teamId)
+    {
+        $competition = Competition::findOrFail($competitionId);
+        $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
+
+        return view('teams.edit', compact('competition', 'team'));
+    }
+
+    /**
+     * Met à jour une équipe dans la base de données.
+     */
+    public function update(Request $request, $competitionId, $teamId)
+    {
+        $competition = Competition::findOrFail($competitionId);
+        $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
+
+        // Validation des données
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'country_code' => 'required|string|size:2',
+        ]);
+
+        // Mise à jour des données
+        $team->update($validated);
+
+        return redirect()->route('teams.index', $competition->id)
+            ->with('success', 'Équipe mise à jour avec succès.');
+    }
+
+    /**
+     * Supprime une équipe de la base de données.
+     */
+    public function destroy($competitionId, $teamId)
+    {
+        $competition = Competition::findOrFail($competitionId);
+        $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
+
+        $team->delete();
+
+        return redirect()->route('teams.index', $competition->id)
+            ->with('success', 'Équipe supprimée avec succès.');
     }
 }

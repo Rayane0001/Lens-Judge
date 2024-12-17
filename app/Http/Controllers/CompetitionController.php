@@ -37,12 +37,67 @@ class CompetitionController extends Controller
     /**
      * Afficher toutes les compétitions.
      */
-    public function index()
+    public function index(Request $request)
     {
-        // Récupérer toutes les compétitions
-        $competitions = Competition::all();
+        // Récupérer les dates de début et fin de période depuis les paramètres GET (pour le filtre)
+        $startDate = $request->query('start_date');
+        $endDate = $request->query('end_date');
 
-        // Passer la variable à la vue
-        return view('competitions.index', compact('competitions'));
+        // Construire la requête de base avec tri par date décroissante
+        $competitionsQuery = Competition::withCount(['teams', 'challenges'])
+            ->orderBy('date_competition', 'desc');
+
+        // Appliquer le filtre par période si les dates sont fournies
+        if ($startDate && $endDate) {
+            $competitionsQuery->whereBetween('date_competition', [$startDate, $endDate]);
+        }
+
+        // Exécuter la requête
+        $competitions = $competitionsQuery->get();
+
+        // Retourner la vue avec les données
+        return view('competitions.index', compact('competitions', 'startDate', 'endDate'));
     }
+
+    public function create()
+    {
+        return view('competitions.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'date_competition' => 'required|date',
+        ]);
+
+        Competition::create($validated);
+
+        return redirect()->route('competitions.index')->with('success', 'Compétition créée avec succès');
+    }
+
+    public function edit(Competition $competition)
+    {
+        return view('competitions.edit', compact('competition'));
+    }
+
+    public function update(Request $request, Competition $competition)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'date_competition' => 'required|date',
+        ]);
+
+        $competition->update($validated);
+
+        return redirect()->route('competitions.index')->with('success', 'Compétition mise à jour avec succès');
+    }
+
+    public function destroy(Competition $competition)
+    {
+        $competition->delete();
+
+        return redirect()->route('competitions.index')->with('success', 'Compétition supprimée avec succès');
+    }
+
 }
