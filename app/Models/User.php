@@ -42,9 +42,11 @@ class User extends Authenticatable
         return $this->belongsToMany(Team::class, 'compose', 'id_user', 'id_team');
     }
 
-    // Relation avec messages
-    public function wrote(): HasMany
+    /**
+     * Relation avec les messages.
+     */
+    public function messages(): HasMany
     {
-      return $this->hasMany(Message::class, 'id_user');
+        return $this->hasMany(Message::class, 'id_user', 'id');
     }
 }
