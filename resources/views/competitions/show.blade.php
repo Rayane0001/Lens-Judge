@@ -3,7 +3,7 @@
 @section('title', 'Competition - ' . $competition->name)
 
 @section('content')
-    <div class="container mt-4">
+    <div class="container mt-5 py-5">
         @can('view-competition', $competition)
             <!-- Competition Title and Description -->
             <div class="card mb-4">
@@ -43,7 +43,7 @@
                                 <td class="{{ $index + 1 <= 4 ? 'text-warning' : 'text-white' }}">{{ $index + 1 }}</td>
                                 <td class="text-white"><img src="https://assets.hainaut.xyz/flag/{{ strtolower($team->country_code) ?? 'fr' }}.svg"></td>
                                 <td>
-                                    <a href="{{ route('teams.show', [$competition->id, $team->id]) }}" class="text-decoration-none">
+                                    <a href="{{ route('teams.show', $team->id) }}" class="text-decoration-none">
                                         {{ $team->name }}
                                     </a>
                                 </td>
@@ -76,6 +76,28 @@
         @else
             <div class="alert alert-danger">
                 You do not have permission to view this competition.
+            <!-- Discussion Threads Section -->
+            <div class="card mb-4">
+                <div class="card-header bg-dark text-white">
+                    <h3><i class="fa fa-comments"></i> Discussion Threads</h3>
+                </div>
+                <div class="card-body">
+                    @if($competition->threads->isNotEmpty())
+                        <ul class="list-group">
+                            @foreach($competition->threads as $thread)
+                                <li class="list-group-item">
+                                    <a href="{{ route('thread', $thread->id) }}" class="text-decoration-none">
+                                        <strong>{{ $thread->title }}</strong>
+                                    </a>
+                                    <p class="text-muted mb-1">{{ Str::limit($thread->description, 100) }}</p>
+                                    <span class="text-muted">Date creation: {{ $thread->creation_date }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <p class="text-muted">No discussion threads available yet.</p>
+                    @endif
+                </div>
             </div>
         @endcan
     </div>
