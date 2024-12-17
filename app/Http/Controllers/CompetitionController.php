@@ -10,7 +10,7 @@ class CompetitionController extends Controller
     /**
      * Afficher la compétition spécifique avec ses équipes et leurs données.
      */
-    public function show(string $competitionId)
+    public function show(string $idCompetition)
     {
         // Récupérer la compétition spécifique avec ses équipes et leurs données
         $competition = Competition::with([
@@ -19,7 +19,7 @@ class CompetitionController extends Controller
                     $query->select('number', 'tries', 'time', 'solved', 'score');
                 }]);
             }
-        ])->findOrFail($competitionId);
+        ])->findOrFail($idCompetition);
 
         // Formater les données de l'équipe et des problèmes
         $teams = $competition->teams->map(function($team) {

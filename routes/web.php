@@ -145,7 +145,7 @@ Route::get('/dashboard', function () {
 
 Route::get('/competitions', [CompetitionController::class, 'index']);
 Route::get('/competitions/{id}', [CompetitionController::class, 'show']);
-Route::get('/competition/{competitionId}', [CompetitionController::class, 'show']);
+Route::get('/competition/{idCompetition}', [CompetitionController::class, 'show']);
 
 Route::get('/teams/{id}', 'TeamController@show')->name('teams.show');
 
