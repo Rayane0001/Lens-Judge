@@ -44,11 +44,6 @@ class Team extends Model
         return $this->belongsTo(Competition::class, 'id_competition');
     }
 
-    public function scores(): HasMany
-    {
-        return $this->hasMany(Score::class, 'id_team');
-    }
-
     public function challenges(): HasMany
     {
         return $this->hasMany(Challenge::class);
