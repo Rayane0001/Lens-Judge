@@ -21,5 +21,6 @@ class DatabaseSeeder extends Seeder
         $this->call(DiscussionThreadSeeder::class);
         $this->call(TestSeeder::class);
         $this->call(SubmissionSeeder::class);
+        $this->call(ScoreSeeder::class);
     }
 }
