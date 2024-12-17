@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\DiscussionThread;
+use App\Models\Test;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -18,7 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call(ComposeSeeder::class);
         $this->call(ChallengeSeeder::class);
         $this->call(DiscussionThreadSeeder::class);
+        $this->call(TestSeeder::class);
         $this->call(SubmissionSeeder::class);
-
     }
 }

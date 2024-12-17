@@ -15,7 +15,7 @@ return new class extends Migration
             $table->dateTime('date');
             $table->string('solution');
             $table->boolean('is_correct');
-            $table->foreignId('id_test')->constrained('test')->onDelete('cascade');
+            $table->foreignId('id_test')->constrained('tests')->onDelete('cascade');
             $table->foreignId('id_team')->constrained('teams')->onDelete('cascade');
             $table->timestamps();
         });

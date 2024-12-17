@@ -21,15 +21,15 @@ class SubmissionFactory extends Factory
     public function definition(): array
     {
         $team = Team::query()->inRandomOrder()->first();
-        $challenge = Test::query()->inRandomOrder()->first();
+        $test = Test::query()->inRandomOrder()->first();
 
         return [
             'id_team' => $team->id,
-            'id_challenge' => $challenge->id,
-            'name' => 'Soumission pour ' . $challenge->name . ' de l\'équipe ' . $team->name,
-            'description' => 'Description de la soumission pour ' . $challenge->name,
+            'id_test' => $test->id,
+            'name' => 'Soumission pour ' . $test->name . ' de l\'équipe ' . $team->name,
+            'description' => 'Description de la soumission pour ' . $test->name,
             'date' => now(),
-            'solution' => 'Solution fictive pour le challenge ' . $challenge->name,
+            'solution' => 'Solution fictive pour le challenge ' . $test->name,
             'is_correct' => rand(0, 1) === 1,
         ];
     }

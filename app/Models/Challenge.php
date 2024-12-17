@@ -15,4 +15,9 @@ class Challenge extends Model
     {
         return $this->belongsTo(Competition::class);
     }
+
+    public function tests()
+    {
+        return $this->belongsToMany(Test::class);
+    }
 }

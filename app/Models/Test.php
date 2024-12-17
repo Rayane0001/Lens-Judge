@@ -9,14 +9,15 @@ class Test extends Model
 {
     use HasFactory;
 
-
     protected $fillable = [
-        'title',
-        'description',
+        'name',
+        'input_link',
+        'output_link',
+        'id_challenge',
     ];
 
     public function challenge(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(Challenge::class); // Chaque test appartient à un challenge
+        return $this->belongsTo(Challenge::class);
     }
 }
