@@ -31,7 +31,7 @@ class TeamController extends Controller
     public function index($competitionId)
     {
         $competition = Competition::findOrFail($competitionId);
-        $teams = $competition->teams()->with('problems')->get();
+        $teams = $competition->teams()->with('challenges')->get();
 
         return view('teams.index', compact('competition', 'teams'));
     }

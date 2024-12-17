@@ -11,15 +11,16 @@ class CompetitionController extends Controller
     /**
      * Afficher la compétition spécifique avec ses équipes et leurs données.
      */
-    public function show(string $idCompetition)
-    {
-        $competition = Competition::with([
-            'teams' => function ($query) {
-                $query->with(['problems' => function ($query) {
-                    $query->select('number', 'tries', 'time', 'solved', 'score');
-                }]);
-            }
-        ])->findOrFail($idCompetition);
+  public function show(string $idCompetition)
+  {
+    // Récupérer la compétition avec ses équipes
+    $competition = Competition::with(['teams'])
+        ->with(['challenges' => function ($query) use ($idCompetition) {
+          // Récupérer uniquement les colonnes nécessaires pour les challenges
+          $query->select('id', 'number', 'tries', 'time', 'solved', 'score', 'id_competition')
+              ->where('id_competition', $idCompetition);
+        }])
+        ->findOrFail($idCompetition);
 
         $user = auth()->user();
 
@@ -35,8 +36,8 @@ class CompetitionController extends Controller
 
         // Préparation des données des équipes
         $teams = $competition->teams->map(function ($team) {
-            $team->solved_count = $team->problems->where('solved', true)->count();
-            $team->score = $team->problems->sum('score');
+            $team->solved_count = $team->submissions->where('solved', true)->count();
+            $team->score = $team->submissions->sum('score');
             return $team;
         })->sortByDesc('score')->values();
 

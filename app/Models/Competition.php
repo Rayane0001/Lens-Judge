@@ -15,7 +15,7 @@ class Competition extends Model
 
     public function challenges(): HasMany
     {
-        return $this->hasMany(Challenge::class);
+        return $this->hasMany(Challenge::class, 'id');
     }
 
   /**
