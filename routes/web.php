@@ -136,7 +136,8 @@ Route::post('/competition/{id}/submit', function (Request $request, $id) {
     return back()->with('success', 'Votre solution a été envoyée avec succès !');
 })->name('submission.store');
 
-Route::get('/leaderboard', [LeaderboardController::class, 'index'])->name('leaderboard.index');
+Route::get('/leaderboard', [LeaderboardController::class, 'index']);
+
 Route::get('/dashboard', function () {
     return view('dashboard'); // Ensure that the `dashboard` view exists
 })->middleware('auth')->name('dashboard.index');
