@@ -13,7 +13,7 @@ class SubmissionController extends Controller
     {
         // Validation de la soumission
         $request->validate([
-            'solution_file' => 'required|file|mimes:zip,rar,pdf', // Formats de fichier acceptés
+            'solution_file' => 'required|file|mimes:cpp,py,java,c,cc,cxx,h,hpp,hxx,cs,go,js,ts,rb,rs,swift,kt,kts,sh,pl,php', // Formats de fichier acceptés
         ]);
 
         // Créer une soumission
