@@ -137,21 +137,26 @@ Route::post('/competition/{id}/submit', function (Request $request, $id) {
     return back()->with('success', 'Votre solution a été envoyée avec succès !');
 })->name('submission.store');
 
-Route::get('/leaderboard', [LeaderboardController::class, 'index']);
+Route::get('/leaderboard', [LeaderboardController::class, 'index'])->name('leaderboard.index');
 
-Route::get('/dashboard', function () {
-    return view('dashboard'); // Ensure that the `dashboard` view exists
-})->middleware('auth')->name('dashboard.index');
+Route::middleware(['auth'])->group(function () {
+    Route::resource('competitions', CompetitionController::class);
+});
 
-Route::get('/competitions', [CompetitionController::class, 'index']);
-Route::get('/competitions/{id}', [CompetitionController::class, 'show']);
-Route::get('/competition/{idCompetition}', [CompetitionController::class, 'show']);
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    // Routes réservées aux admins
+    Route::get('/admin/teams/{id}', [TeamController::class, 'show'])->name('teams.show');
+    Route::get('/admin/teams/{id}/edit', [TeamController::class, 'edit'])->name('teams.edit');
+    Route::delete('/admin/teams/{id}', [TeamController::class, 'destroy'])->name('teams.destroy');
 
-Route::get('/teams/{id}', 'TeamController@show')->name('teams.show');
-
-Route::get('/problems/{id}', [ProblemController::class, 'show'])->name('problems.show');
-
-Route::resource('competitions', CompetitionController::class);
+    // Ajoute d'autres routes pour les actions réservées aux admins
+    Route::get('/admin/competitions', [CompetitionController::class, 'adminIndex'])->name('admin.competitions.index');
+    Route::get('/admin/competitions/create', [CompetitionController::class, 'create'])->name('admin.competitions.create');
+    Route::post('/admin/competitions', [CompetitionController::class, 'store'])->name('admin.competitions.store');
+    Route::get('/admin/competitions/{id}/edit', [CompetitionController::class, 'edit'])->name('admin.competitions.edit');
+    Route::put('/admin/competitions/{id}', [CompetitionController::class, 'update'])->name('admin.competitions.update');
+    Route::delete('/admin/competitions/{id}', [CompetitionController::class, 'destroy'])->name('admin.competitions.destroy');
+});
 
 Route::prefix('competitions/{competitionId}/teams')->group(function () {
     Route::get('/', [TeamController::class, 'index'])->name('teams.index');
@@ -163,7 +168,4 @@ Route::prefix('competitions/{competitionId}/teams')->group(function () {
     Route::delete('/{teamId}', [TeamController::class, 'destroy'])->name('teams.destroy');
 });
 
-Route::middleware(['auth'])->group(function () {
-    Route::resource('competitions', CompetitionController::class);
-});
-
+Route::get('/problems/{id}', [ProblemController::class, 'show'])->name('problems.show');

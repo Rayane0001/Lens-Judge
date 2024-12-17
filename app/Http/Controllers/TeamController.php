@@ -59,7 +59,7 @@ class TeamController extends Controller
     }
 
     /**
-     * Affiche le formulaire de création d'une équipe.
+     * Affiche le formulaire de création d'une équipe (accessible uniquement aux admins et coaches).
      */
     public function create($competitionId)
     {
@@ -96,20 +96,21 @@ class TeamController extends Controller
     }
 
     /**
-     * Affiche le formulaire d'édition d'une équipe.
+     * Affiche le formulaire d'édition d'une équipe (accessible uniquement aux admins et coaches).
      */
     public function edit($competitionId, $teamId)
     {
-        $competition = Competition::findOrFail($competitionId);
-        $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
+        $team = Team::findOrFail($teamId);
 
-        // Vérifie si l'utilisateur est coach ou admin
-        if (Gate::denies('edit-team', $team)) {
-            abort(403, 'Accès interdit');
+        // Assurer que l'utilisateur est admin
+        if (auth()->user()->role != 'admin') {
+            return redirect()->route('teams.show', [$competitionId, $teamId])
+                ->with('error', 'Vous n\'avez pas les permissions nécessaires pour modifier cette équipe.');
         }
 
-        return view('teams.edit', compact('competition', 'team'));
+        return view('teams.edit', compact('team'));
     }
+
 
     /**
      * Met à jour une équipe dans la base de données.
@@ -133,7 +134,7 @@ class TeamController extends Controller
     }
 
     /**
-     * Supprime une équipe de la base de données.
+     * Supprime une équipe de la base de données (accessible uniquement aux admins et coaches).
      */
     public function destroy($competitionId, $teamId)
     {
@@ -152,4 +153,11 @@ class TeamController extends Controller
         return redirect()->route('teams.index', $competition->id)
             ->with('success', 'Équipe supprimée avec succès.');
     }
+
+    public function __construct()
+    {
+        // Autoriser tous les utilisateurs admin à gérer les équipes
+        $this->middleware('role:admin')->only(['edit', 'destroy', 'addMember']);
+    }
+
 }

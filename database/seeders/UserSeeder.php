@@ -15,29 +15,36 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        // Create specific users with roles
-        User::create([
+        // Créer les rôles
+        $adminRole = Role::create(['name' => 'admin']);
+        $coachRole = Role::create(['name' => 'coach']);
+        $contestantRole = Role::create(['name' => 'contestant']);
+
+        // Créer les utilisateurs
+        $admin = User::create([
             'name' => 'RayaneGod',
             'email' => 'rayane.god@example.com',
-            'password' => Hash::make('password'), // Replace with a secure password
-            'role' => 'admin',
+            'password' => Hash::make('password'),
         ]);
+        $admin->assignRole($adminRole);
 
-        User::create([
+        $coach = User::create([
             'name' => 'RayaneDob',
             'email' => 'rayane.dob@example.com',
-            'password' => Hash::make('password'), // Replace with a secure password
-            'role' => 'coach',
+            'password' => Hash::make('password'),
         ]);
+        $coach->assignRole($coachRole);
 
-        User::create([
+        $contestant = User::create([
             'name' => 'RayaneLol',
             'email' => 'rayane.lol@example.com',
-            'password' => Hash::make('password'), // Replace with a secure password
-            'role' => 'contestant',
+            'password' => Hash::make('password'),
         ]);
+        $contestant->assignRole($contestantRole);
 
-        // Create 10 additional users using the UserFactory
-        User::factory(10)->create();
+        // Créer 10 utilisateurs supplémentaires avec des rôles aléatoires
+        User::factory(10)->create()->each(function ($user) {
+            $user->assignRole(['admin', 'coach', 'contestant'][rand(0, 2)]);
+        });
     }
 }

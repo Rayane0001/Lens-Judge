@@ -58,22 +58,22 @@
         </div>
 
         <!-- Additional Options for Admins and Coaches -->
-        @can('manage-team', $team)
-            <div class="mt-4">
-                <a href="{{ route('teams.edit', [$competition->id, $team->id]) }}" class="btn btn-warning">Modifier l'équipe</a>
-                <form method="POST" action="{{ route('teams.destroy', [$competition->id, $team->id]) }}" style="display: inline;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-danger" onclick="return confirm('Supprimer cette équipe ?')">Supprimer l'équipe</button>
-                </form>
-            </div>
-        @endcan
+        @if(auth()->user()->role == 'admin')  <!-- Vérification du rôle -->
+        <div class="mt-4">
+            <a href="{{ route('teams.edit', [$competition->id, $team->id]) }}" class="btn btn-warning">Modifier l'équipe</a>
+            <form method="POST" action="{{ route('teams.destroy', [$competition->id, $team->id]) }}" style="display: inline;">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Supprimer cette équipe ?')">Supprimer l'équipe</button>
+            </form>
+        </div>
+        @endif
 
         <!-- Option to Add a Member for Coaches -->
-        @can('add-member', $team)
-            <div class="mt-4">
-                <a href="{{ route('teams.addMember', [$competition->id, $team->id]) }}" class="btn btn-success">Ajouter un membre</a>
-            </div>
-        @endcan
+        @if(auth()->user()->role == 'admin')  <!-- Vérification du rôle -->
+        <div class="mt-4">
+            <a href="{{ route('teams.addMember', [$competition->id, $team->id]) }}" class="btn btn-success">Ajouter un membre</a>
+        </div>
+        @endif
     </div>
 @endsection
