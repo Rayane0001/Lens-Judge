@@ -441,7 +441,7 @@ Clément :
 | Mettre des droits d'accès avec Fortify                   | Clément           | oui  |
 | Faire le classement                                      | Rayane            | oui  |
 | Afficher et modifier le profil d'un utilisateur          | Clément           | oui  |
-| Faire les tests                                          | Rayane            | non  |
+| Faire les tests                                          | Rayane            | oui  |
 | Diagramme de classe                                      | Romain            | oui  |
 | Le fil de discussion                                     | Romain            | oui  |
 | Correction de la BDD                                     | Romain et Clément | oui  |
@@ -451,4 +451,6 @@ Clément :
 
 
 
+# Informations supplémentaires 
 
+Nous avons utilisé l'IA pour améliorer notre vitesse de travailler, et également pour nous aider à corriger certaines erreurs (notamment sur GitLab ou autres commandes)
