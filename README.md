@@ -1,3 +1,117 @@
+# Lens Judge - Projet Laravel
+
+## Description
+
+Lens Judge est une plateforme de gestion de compétitions en ligne. Ce projet Laravel permet de gérer des utilisateurs, des compétitions, des soumissions, des classements et des équipes.
+
+## Prérequis
+
+- PHP >= 8.0
+- Composer
+- Node.js et NPM
+- Laravel 10.x
+
+## Installation
+
+### Cloner le projet
+
+Clonez ce repository sur votre machine locale en utilisant Git :
+
+```bash
+git clone https://gitlab.univ-artois.fr/clement_goustiaux/sae-s3-p2
+cd portfolio-lens-judge
+```
+
+### Installation des dépendances
+
+Installez les dépendances PHP via Composer :
+
+```bash
+composer install
+```
+
+Installez les dépendances front-end via NPM :
+
+```bash
+npm install
+```
+
+### Configuration de l'environnement
+
+Copiez le fichier `.env.example` en `.env` :
+
+```bash
+cp .env.example .env
+```
+
+### Génération de la clé de l'application
+
+Générez la clé d'application Laravel :
+
+```bash
+php artisan key:generate
+```
+
+### Configuration de la base de données
+
+Ouvrez le fichier `.env` et configurez les paramètres de la base de données (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) en fonction de votre environnement.
+
+### Migrations et Seeders
+
+Exécutez les migrations pour créer les tables nécessaires dans la base de données :
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+Vous pourrez vous connecter avec ces 3 comptes de test (ou en créer si vous le souhaitez, mais vous n'aurez pas els droits respectifs) :
+
+- **rayane.god@example.com** : `admin`
+- **rayane.dob@example.com** : `coach`
+- **rayane.lol@example.com** : `contestant`
+Mot de passe commun : "password"
+
+De plus, 10 utilisateurs supplémentaires avec des rôles aléatoires seront créés.
+
+### Dossier Exemples
+
+Pour tester la soumission des programmes, vous devez ajouter le dossier **Exemples** disponible sur Moodle dans le dossier `public` de votre projet Laravel. Placez-y les fichiers nécessaires pour les tests.
+
+### Lancer le serveur
+
+Lancez le serveur de développement Laravel :
+
+```bash
+php artisan serve
+```
+
+Accédez à l'application en ouvrant votre navigateur à l'adresse `http://127.0.0.1:8000`.
+
+## Fonctionnalités
+
+- Gestion des utilisateurs avec différents rôles (`admin`, `coach`, `contestant`)
+- Soumissions de programmes avec classement
+- Pages d'accueil et de contact
+- Gestion des compétitions et des équipes
+- Fil de discussion pour les utilisateurs
+
+## Commandes de développement
+
+Pensez à compiler les assets front-end :
+
+- **Compiler les assets front-end** : `npm run dev`
+
+## Auteurs
+
+- **Rayane** : [Portfolio](https://gitlab.univ-artois.fr/romain_hannoir/portfolio-lens-judge)
+- **Théo** : [Portfolio](https://gitlab.univ-artois.fr/theo_delaude/portfolio)
+- **Romain** : [Portfolio](https://gitlab.univ-artois.fr/romain_hannoir/portfolio-lens-judge)
+- **Clément** : [Portfolio à ajouter]
+
+# Informations supplémentaires
+
+Nous avons utilisé l'IA pour augmenter notre productivité et corriger certaines erreurs, notamment sur GitLab et d'autres commandes.
+
 # MCD
 
 ```plantuml
@@ -204,11 +318,11 @@ Message "1" --> "0..*" User : "wrote"
 
 @startuml
 
-@startuml
-!theme plain
-top to bottom direction
-skinparam linetype ortho
 
+class AddColumnsToChallengesTable {
+   up(): 
+   down(): 
+}
 class AppServiceProvider {
    register(): 
    boot(): 
@@ -216,11 +330,6 @@ class AppServiceProvider {
 class AuthServiceProvider {
    policies: 
    boot(): 
-}
-class BackedEnum {
-   value: 
-   from(value): 
-   tryFrom(value): 
 }
 class Challenge {
    fillable: 
@@ -231,14 +340,23 @@ class Challenge {
 class ChallengeController {
    show(competitionId, challengeId): 
 }
+class ChallengeFactory {
+   model: 
+   definition(): 
+}
 class ChallengePolicy {
    submitSolution(user, challenge): 
    view(user, challenge): 
+}
+class ChallengeSeeder {
+   run(): 
 }
 class Competition {
    fillable: 
    challenges(): 
    teams(): 
+   threads(): 
+   submissions(): 
 }
 class CompetitionController {
    store(request): 
@@ -249,15 +367,26 @@ class CompetitionController {
    destroy(competition): 
    index(request): 
 }
+class CompetitionFactory {
+   model: 
+   definition(): 
+}
 class CompetitionPolicy {
-   manage(user): 
    viewReport(user, competition): 
+   manageCompetition(user): 
+   submitProgram(user, competition): 
    viewCompetition(user, competition): 
    view(user, competition): 
 }
 class CompetitionRepository {
    find(id): 
    all(): 
+}
+class CompetitionSeeder {
+   run(): 
+}
+class ComposeSeeder {
+   run(): 
 }
 class Controller
 class CreateNewUser {
@@ -268,6 +397,9 @@ class DashboardController {
    update(request): 
    index(): 
 }
+class DatabaseSeeder {
+   run(): 
+}
 class DiscussionThread {
    casts: 
    fillable: 
@@ -276,6 +408,12 @@ class DiscussionThread {
 }
 class DiscussionThreadController {
    index(id): 
+}
+class DiscussionThreadFactory {
+   definition(): 
+}
+class DiscussionThreadSeeder {
+   run(): 
 }
 class FortifyServiceProvider {
    register(): 
@@ -292,6 +430,9 @@ class ITeamRepository {
    updateTeam(id, data): 
    getTeams(id): 
 }
+class LeaderboardSeeder {
+   run(): 
+}
 class Message {
    timestamps: 
    keyType: 
@@ -300,6 +441,13 @@ class Message {
    primaryKey: 
    user(): 
    thread(): 
+}
+class MessageFactory {
+   model: 
+   definition(): 
+}
+class MessageSeeder {
+   run(): 
 }
 class PasswordValidationRules {
    passwordRules(): 
@@ -318,10 +466,24 @@ class Score {
    team(): 
    challenge(): 
 }
-class StringBackedEnum {
-   value: 
-   from(value): 
-   tryFrom(value): 
+class ScoreFactory {
+   definition(): 
+}
+class ScoreSeeder {
+   run(): 
+}
+class Seeder {
+   container: 
+   called: 
+   command: 
+   setContainer(container): 
+   setCommand(command): 
+   callOnce(class, silent, parameters): 
+   callSilent(class, parameters): 
+   __invoke(parameters): 
+   call(class, silent, parameters): 
+   resolve(class): 
+   callWith(class, parameters): 
 }
 class Submission {
    fillable: 
@@ -332,29 +494,38 @@ class Submission {
 class SubmissionController {
    store(request, competition, challenge): 
 }
+class SubmissionFactory {
+   definition(): 
+}
+class SubmissionSeeder {
+   run(): 
+}
 class Team {
    dates: 
    fillable: 
    table: 
    coach(): 
+   challenges(): 
    submissions(): 
+   getTotalScoreAttribute(): 
    scores(): 
    members(): 
    competition(): 
 }
 class TeamController {
    __construct(teamRepo): 
-   __construct(): 
    teamRepo: 
    store(request): 
    edit(id): 
    show(id): 
    create(): 
-   update(request, id): 
-   update(request, competitionId, teamId): 
-   destroy(id): 
-   destroy(competitionId, teamId): 
+   update(request, teamId): 
+   destroy(teamId): 
    index(id): 
+}
+class TeamFactory {
+   model: 
+   definition(): 
 }
 class TeamPolicy {
    manageMembers(user, team): 
@@ -369,13 +540,24 @@ class TeamRepository {
    updateTeam(id, data): 
    getTeams(id): 
 }
+class TeamSeeder {
+   run(): 
+}
 class Test {
    fillable: 
    challenge(): 
 }
-class UnitEnum {
-   name: 
-   cases(): 
+class TestController {
+   store(request, challengeId): 
+   create(challengeId): 
+   destroy(id): 
+   index(challengeId): 
+}
+class TestFactory {
+   definition(): 
+}
+class TestSeeder {
+   run(): 
 }
 class UpdateUserPassword {
    update(user, input): 
@@ -395,24 +577,42 @@ class User {
    isAdmin(): 
    isContestant(): 
 }
+class UserFactory {
+   password: 
+   unverified(): 
+   definition(): 
+}
+class UserSeeder {
+   run(): 
+}
 
-BackedEnum                    -[#008200,plain]-^  UnitEnum                     
 ChallengeController           -[#000082,plain]-^  Controller                   
+ChallengeSeeder               -[#000082,plain]-^  Seeder                       
 CompetitionController         -[#000082,plain]-^  Controller                   
 CompetitionRepository         -[#008200,dashed]-^  ICompetitionRepository       
+CompetitionSeeder             -[#000082,plain]-^  Seeder                       
+ComposeSeeder                 -[#000082,plain]-^  Seeder                       
 CreateNewUser                 -[#008200,dashed]-^  PasswordValidationRules      
 DashboardController           -[#000082,plain]-^  Controller                   
+DatabaseSeeder                -[#000082,plain]-^  Seeder                       
 DiscussionThreadController    -[#000082,plain]-^  Controller                   
+DiscussionThreadSeeder        -[#000082,plain]-^  Seeder                       
+LeaderboardSeeder             -[#000082,plain]-^  Seeder                       
+MessageSeeder                 -[#000082,plain]-^  Seeder                       
 RankingController             -[#000082,plain]-^  Controller                   
 ResetUserPassword             -[#008200,dashed]-^  PasswordValidationRules      
-Role                          -[#008200,dashed]-^  BackedEnum                   
-StringBackedEnum              -[#008200,plain]-^  BackedEnum                   
+ScoreSeeder                   -[#000082,plain]-^  Seeder                       
 SubmissionController          -[#000082,plain]-^  Controller                   
+SubmissionSeeder              -[#000082,plain]-^  Seeder                       
 TeamController                -[#000082,plain]-^  Controller                   
 TeamRepository                -[#008200,dashed]-^  ITeamRepository              
-UpdateUserPassword            -[#008200,dashed]-^  PasswordValidationRules
-
+TeamSeeder                    -[#000082,plain]-^  Seeder                       
+TestController                -[#000082,plain]-^  Controller                   
+TestSeeder                    -[#000082,plain]-^  Seeder                       
+UpdateUserPassword            -[#008200,dashed]-^  PasswordValidationRules      
+UserSeeder                    -[#000082,plain]-^  Seeder                       
 @enduml
+
 ```
 # Portfolio
 
@@ -445,5 +645,5 @@ Clément :
 | Diagramme de classe                                      | Romain                      | oui  |
 | Le fil de discussion                                     | Romain                      | oui  |
 | Correction de la BDD                                     | Romain et Clément et Rayane | oui  |
-| ReadMe                                                   | Théo                        | oui  |
+| ReadMe                                                   | Théo et Rayane                   | oui  |
 | Création du Modèle de message                            | Clément                     | oui  |
