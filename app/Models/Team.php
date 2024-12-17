@@ -9,53 +9,64 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Team extends Model
 {
-  use HasFactory;
+    use HasFactory;
 
-  protected $table = 'teams';
+    protected $table = 'teams';
 
-  protected $fillable = [
-      'name',
-      'description',
-      'visuel',
-      'creation_date',
-      'id_competition',
-      'id_coach',
-  ];
+    protected $fillable = [
+        'name',
+        'description',
+        'visuel',
+        'creation_date',
+        'id_competition',
+        'id_coach',
+    ];
 
-  protected $dates = [ 'creation_date' ];
+    protected $dates = ['creation_date'];
 
-  public function members(): HasMany
-  {
-      return $this->hasMany(User::class, 'id_team');
-  }
+    public function members(): HasMany
+    {
+        return $this->hasMany(User::class, 'id_team');
+    }
 
-  public function coach(): BelongsTo
-  {
-    return $this->belongsTo(User::class, 'id_coach'); // Spécifiez explicitement la clé étrangère
-  }
+    public function coach(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'id_coach');
+    }
 
-  public function submissions(): HasMany
-  {
-    return $this->hasMany(Submission::class, 'id_team');
-  }
+    public function submissions(): HasMany
+    {
+        return $this->hasMany(Submission::class, 'id_team');
+    }
 
-  // Définir la relation inverse avec la compétition
-  public function competition(): BelongsTo
-  {
-    return $this->belongsTo(Competition::class, 'id_competition');
-  }
+    public function competition(): BelongsTo
+    {
+        return $this->belongsTo(Competition::class, 'id_competition');
+    }
 
-  /**
-   * Relation avec les scores (Score).
-   */
-  public function scores(): HasMany
-  {
-    return $this->hasMany(Score::class, 'id_team'); // Clé étrangère explicite
-  }
+    public function scores(): HasMany
+    {
+        return $this->hasMany(Score::class, 'id_team');
+    }
 
-  // Définir la relation avec les problèmes
-  public function challenges(): HasMany
-  {
-    return $this->hasMany(Challenge::class); // Relation un-à-plusieurs avec les challenges
-  }
+    public function challenges(): HasMany
+    {
+        return $this->hasMany(Challenge::class);
+    }
+
+    /**
+     * Calcule le score total d'une équipe.
+     */
+    public function getTotalScoreAttribute()
+    {
+        return $this->submissions->sum('solution'); // Remplacez `solution` par la colonne réelle du score.
+    }
+
+    /**
+     * Compte le nombre de problèmes résolus.
+     */
+    public function getSolvedProblemsCountAttribute()
+    {
+        return $this->submissions->where('is_correct', true)->count();
+    }
 }
