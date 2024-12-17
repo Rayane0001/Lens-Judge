@@ -19,6 +19,7 @@ return new class extends Migration
             $table->foreignId('id_team')->constrained('teams')->onDelete('cascade');
             $table->timestamps();
         });
+
     }
 
     public function down(): void

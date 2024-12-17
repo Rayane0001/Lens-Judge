@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use App\Models\DiscussionThread;
 use App\Models\Test;
 use Illuminate\Database\Seeder;

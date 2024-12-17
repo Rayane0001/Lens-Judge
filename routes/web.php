@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Models\Competition;
 use App\Http\Controllers\LeaderboardController;
+use App\Http\Controllers\ProblemController;
 
 /**
  * Routes pour les pages statiques
@@ -143,3 +144,8 @@ Route::get('/dashboard', function () {
 
 Route::get('/competitions', [CompetitionController::class, 'index']);
 Route::get('/competitions/{id}', [CompetitionController::class, 'show']);
+Route::get('/competition/{competitionId}', [CompetitionController::class, 'show']);
+
+Route::get('/teams/{id}', 'TeamController@show')->name('teams.show');
+
+Route::get('/problems/{id}', [ProblemController::class, 'show'])->name('problems.show');

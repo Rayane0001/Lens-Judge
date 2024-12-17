@@ -67,6 +67,7 @@ class Submission {
 + description : Text
 + date : Date
 + solution : String
++ is_correct: boolean
 }
 
 Entity Score{
@@ -148,6 +149,7 @@ class Team {
 + description : Text
 + visual : String
 + id_competition : integer <FK>
++ id_coach : integer <FK>
   }
 
 class Test {
@@ -166,7 +168,9 @@ class Submission {
 + description : Text
 + date : Date
 + solution : String
++ is_correct: boolean
 + id_test : integer <FK>
++ id_team : integer <FK>
   }
 
 class Score{
