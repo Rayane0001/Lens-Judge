@@ -10,6 +10,7 @@ class Message extends Model
 {
   use HasFactory;
 
+  public $timestamps = false;
   protected $primaryKey = ['id_user', 'id_thread'];
   public $incrementing = false;
   protected $keyType = 'int';
