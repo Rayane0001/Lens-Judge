@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Foundation\Auth\User as Authenticatable; // Utilise Authenticatable pour l'authentification
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
@@ -19,6 +19,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role', // Ajouter le champ role
     ];
 
     /*
@@ -36,15 +37,51 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    // Définir la relation many-to-many avec User
-    public function team(): BelongsToMany
+    /**
+     * Relation many-to-many avec Team.
+     */
+    public function teams(): BelongsToMany
     {
         return $this->belongsToMany(Team::class, 'compose', 'id_user', 'id_team');
     }
 
-    // Relation avec messages
+    /**
+     * Relation avec messages.
+     */
     public function wrote(): HasMany
     {
-      return $this->hasMany(Message::class, 'id_user');
+        return $this->hasMany(Message::class, 'id_user');
+    }
+
+    /**
+     * Vérifie si l'utilisateur est un coach.
+     */
+    public function isCoach(): bool
+    {
+        return $this->role === 'coach';
+    }
+
+    /**
+     * Vérifie si l'utilisateur est un participant.
+     */
+    public function isContestant(): bool
+    {
+        return $this->role === 'contestant';
+    }
+
+    /**
+     * Vérifie si l'utilisateur est un administrateur.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    /**
+     * Vérifie si l'utilisateur est un spectateur.
+     */
+    public function isSpectator(): bool
+    {
+        return $this->role === 'spectator';
     }
 }
