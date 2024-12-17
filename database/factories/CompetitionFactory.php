@@ -14,16 +14,16 @@ class CompetitionFactory extends Factory
      *
      * @return array
      */
-    public function definition()
+    public function definition(): array
     {
         return [
             'name' => $this->faker->word(),
-            'start_registration' => $this->faker->dateTimeBetween('-1 month', 'now'),
-            'end_registration' => $this->faker->dateTimeBetween('now', '+1 month'),
+            'registration_start_date' => $this->faker->dateTimeBetween('-1 month', 'now'),
+            'registration_end_date' => $this->faker->dateTimeBetween('now', '+1 month'),
             'competition_date' => $this->faker->dateTimeBetween('+1 month', '+2 months'),
             'description' => $this->faker->paragraph(),
             'visual' => $this->faker->imageUrl(640, 480, 'sports'),
-            'comp_report' => $this->faker->word() . '.md',
+            'report' => $this->faker->word() . '.md',
         ];
     }
 }

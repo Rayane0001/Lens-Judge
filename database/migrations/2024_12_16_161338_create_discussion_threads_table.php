@@ -11,6 +11,7 @@ return new class extends Migration{
             $table->id();
             $table->string('title');
             $table->timestamp('creation_date')->useCurrent();
+            $table->foreignId('id_competition')->constrained('competitions')->onDelete('cascade');
             $table->timestamps();
         });
     }

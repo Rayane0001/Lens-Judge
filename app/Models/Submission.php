@@ -4,65 +4,36 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Submission extends Model
 {
   use HasFactory;
 
-  protected $table = 'submissions';
-
   protected $fillable = [
       'name',
       'description',
-      'submission_date',
-      'solution_file',
-      'result',
-      'team_id',
-      'challenge_id',
+      'date',
+      'solution',
+      'is_correct',
+      'id_test',
+      'id_team',
   ];
 
-  // Dates (for automatic casting)
-  protected $dates = ['submission_date', 'created_at', 'updated_at'];
-
-  /**
-   * The team that made the submission.
-   */
-  public function equipe(): BelongsTo
+  // Définir la relation avec l'équipe
+  public function team(): BelongsTo
   {
-    return $this->belongsTo(Team::class, 'team_id');
+    return $this->belongsTo(Team::class, 'id_team');
   }
 
-  /**
-   * The challenge this submission is for.
-   */
+  // Définir la relation avec le test
+  public function test(): BelongsTo
+  {
+    return $this->belongsTo(Test::class, 'id_test');
+  }
+
   public function challenge(): BelongsTo
   {
-    return $this->belongsTo(Challenge::class, 'challenge_id');
-  }
-
-  public function uploadSolution($file)
-  {
-    if ($this->fichier_solution) {
-      Storage::delete($this->fichier_solution);
-    }
-
-    return $file->store('solutions', 'public');
-  }
-
-  /**
-   * Delete the associated solution file when the submission is deleted.
-   */
-  protected static function boot(): void
-  {
-    parent::boot();
-
-    static::deleting(function ($submission) {
-      if ($submission->fichier_solution) {
-        Storage::delete($submission->fichier_solution);
-      }
-    });
+    return $this->belongsTo(Challenge::class);
   }
 }
