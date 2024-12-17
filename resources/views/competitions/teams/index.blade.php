@@ -3,10 +3,10 @@
 @section('title', 'Teams List')
 
 @section('content')
-    <div class="container">
+    <div class="container mt-5 py-5">
         <h1 class="my-4">Teams List</h1>
 
-        <a href="{{ route('teams.create') }}" class="btn btn-primary mb-4">Create New Team</a>
+        <a href="{{ route('teams.create', $teams[0]->id_competition) }}" class="btn btn-primary mb-4">Create New Team</a>
 
         <table class="table table-striped">
             <thead>

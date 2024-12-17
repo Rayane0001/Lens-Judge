@@ -3,7 +3,7 @@
 @section('title', 'Create New Team')
 
 @section('content')
-    <div class="container">
+    <div class="container py-2">
         <h1 class="my-4">Create New Team</h1>
 
         <form action="{{ route('teams.store') }}" method="POST">
