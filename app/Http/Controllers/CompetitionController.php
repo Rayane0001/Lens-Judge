@@ -41,8 +41,17 @@ class CompetitionController extends Controller
             return $team;
         })->sortByDesc('score')->values();
 
+        // Ajouter les noms des problèmes
+        $challengeNames = [
+          'prob-AccessPoints.pdf',
+          'prob-BrexitNegotiations.pdf',
+          'prob-CircuitBoardDesign.pdf',
+          'prob-DatePickup.pdf',
+          // Add more if needed
+        ];
+
         // Passer les données à la vue
-        return view('competitions.show', compact('competition', 'teams'));
+        return view('competitions.show', compact('competition', 'teams', 'challengeNames'));
     }
 
     /**

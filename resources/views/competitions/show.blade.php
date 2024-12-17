@@ -28,7 +28,13 @@
                             <th scope="col">Country</th>
                             <th scope="col">Team</th>
                             <th scope="col">Score</th>
-                            <th scope="col">Solved Problems</th>
+                            @foreach($challengeNames as $index => $challengeName)
+                                <th scope="col">
+                                    <a href="{{ asset('sujet/' . $challengeName) }}" target="_blank">
+                                        {{ chr(65 + $index) }}
+                                    </a>
+                                </th>
+                            @endforeach
                         </tr>
                         </thead>
                         <tbody>
