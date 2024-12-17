@@ -445,7 +445,7 @@ Clément :
 | Diagramme de classe                                      | Romain            | oui  |
 | Le fil de discussion                                     | Romain            | oui  |
 | Correction de la BDD                                     | Romain et Clément | oui  |
-| ReadMe                                                   | Théo              | oui  |
+| ReadMe                                                   | Théo et Rayane    | oui  |
 | Création du Modèle de message                            | Clément           | oui  |
 
 
@@ -453,4 +453,4 @@ Clément :
 
 # Informations supplémentaires 
 
-Nous avons utilisé l'IA pour améliorer notre vitesse de travailler, et également pour nous aider à corriger certaines erreurs (notamment sur GitLab ou autres commandes)
+Nous avons utilisé l'IA pour améliorer notre vitesse de travail, et également pour nous aider à corriger certaines erreurs (notamment sur GitLab ou autres commandes)
