@@ -318,9 +318,6 @@ Message "1" --> "0..*" User : "wrote"
 
 @startuml
 
-!theme plain
-top to bottom direction
-skinparam linetype ortho
 
 class AddColumnsToChallengesTable {
    up(): 
