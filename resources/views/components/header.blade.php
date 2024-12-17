@@ -6,16 +6,17 @@
             <li class="mx-3"><a href="{{ route('contact') }}" class="text-white text-decoration-none p-2 rounded hover-bg-dark">Contacts</a></li>
         </ul>
 
-            <ul class="list-unstyled d-flex mb-0 ml-auto align-items-center">
+        <ul class="list-unstyled d-flex mb-0 ml-auto align-items-center">
             @auth
-                    <li class="mx-3"><a href="{{ route('dashboard.index') }}" class="text-white text-decoration-none p-2 rounded hover-bg-dark">Dashboard</a></li>
-                    <form method="POST" action="{{ route('logout') }}" class="">
+                <li class="mx-3"><a href="{{ route('dashboard.index') }}" class="text-white text-decoration-none p-2 rounded hover-bg-dark">Dashboard</a></li>
+                <li>
+                    <form method="POST" action="{{ route('logout') }}" class="m-0 p-0 d-inline">
                         @csrf
-                        <button type="submit" class="btn btn-danger mb-2 mr-2 p-2 border-0 shadow-none">Déconnexion</button>
+                        <button class="btn btn-danger mb-2 p-2 border-0 shadow-none">Déconnexion</button>
                     </form>
                 </li>
             @else
-                <li class="mx-3"><a href="{{ route('login') }}" class="btn btn-danger mb-2  p-2 border-0 shadow-none">Connexion</a></li>
+                <li class="mx-3"><a href="{{ route('login') }}" class="btn btn-danger mb-2 p-2 border-0 shadow-none">Connexion</a></li>
                 <li class="mx-3">
                     <a href="{{ route('register') }}" class="btn btn-danger mb-2 p-2 border-0 shadow-none">Inscription</a>
                 </li>
@@ -23,4 +24,3 @@
         </ul>
     </nav>
 </header>
-
