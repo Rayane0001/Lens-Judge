@@ -22,19 +22,19 @@ class Message extends Model
       'date',
   ];
 
-  /**
-   * Relation vers le modèle User (un message appartient à un utilisateur).
-   */
-  public function user(): BelongsTo
-  {
-    return $this->belongsTo(User::class, 'id_user');
-  }
+    /**
+     * Relation avec le modèle User.
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'id_user');
+    }
 
-  /**
-   * Relation vers le modèle DiscussionThread (un message appartient à un fil de discussion).
-   */
-  public function discussionThread(): BelongsTo
-  {
-    return $this->belongsTo(DiscussionThread::class, 'id_thread');
-  }
+    /**
+     * Relation avec le modèle DiscussionThread.
+     */
+    public function thread(): BelongsTo
+    {
+        return $this->belongsTo(DiscussionThread::class, 'id_thread');
+    }
 }

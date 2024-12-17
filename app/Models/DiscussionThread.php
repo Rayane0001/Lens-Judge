@@ -36,10 +36,10 @@ class DiscussionThread extends Model
     }
 
     /**
-     * Relation vers le modèle Message (un fil de discussion peut avoir plusieurs messages).
+     * Relation avec les messages.
      */
     public function messages(): HasMany
     {
-        return $this->hasMany(Message::class, 'id_thread');
+        return $this->hasMany(Message::class, 'id_thread', 'id');
     }
 }

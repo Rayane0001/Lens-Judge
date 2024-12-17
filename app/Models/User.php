@@ -46,9 +46,9 @@ class User extends Authenticatable
     }
 
     /**
-     * Relation avec messages.
+     * Relation avec les messages.
      */
-    public function wrote(): HasMany
+    public function messages(): HasMany
     {
         return $this->hasMany(Message::class, 'id_user');
     }

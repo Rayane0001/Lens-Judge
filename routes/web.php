@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\CompetitionController;
+use App\Http\Controllers\DiscussionThreadController;
 use App\Http\Controllers\SubmissionController;
 use App\Models\Competition;
 use App\Models\User;
@@ -76,6 +77,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/dashboard/update', [DashboardController::class, 'update'])->name('dashboard.update');
 });
 
+
+/* page CRUD */
+
 // Route pour afficher toutes les compétitions
 Route::get('/competitions', [CompetitionController::class, 'index'])->name('competitions.index');
 
@@ -90,6 +94,9 @@ Route::get('/competitions/{competition}/challenges/{challenge}', [ChallengeContr
 
 // Route pour soumettre une réponse pour un challenge
 Route::post('/competitions/{competition}/challenges/{challenge}/submit', [SubmissionController::class, 'store'])->name('competitions.challenges.submit');
+
+/* thread */
+Route::get('/thread-discussions/{id}', [DiscussionThreadController::class, 'index']);
 
 // Routes réservées aux admins
 Route::middleware(['auth', 'role:admin'])->group(function () {
