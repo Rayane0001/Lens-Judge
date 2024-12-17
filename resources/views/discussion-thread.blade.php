@@ -1,3 +1,4 @@
+<!-- Discussion thread page displaying messages in a thread -->
 @extends('layouts.layout')
 
 @section('title', 'Fil de discussion : ' . $thread->title)

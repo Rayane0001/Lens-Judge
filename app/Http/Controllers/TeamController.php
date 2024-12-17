@@ -18,9 +18,8 @@ class TeamController extends Controller
      * @return void
      */
     public function __construct(private ITeamRepository $teamRepo) {
-        // Autoriser tous les utilisateurs admin à gérer les équipes
+        // Allow all admin users to manage teams
         //$this->middleware('role:admin')->only(['edit', 'destroy', 'addMember']);
-
     }
 
     /**
@@ -92,13 +91,17 @@ class TeamController extends Controller
     }
 
     /**
-     * Met à jour une équipe dans la base de données.
+     * Update a team in the database.
+     *
+     * @param Request $request
+     * @param int $teamId
+     * @return RedirectResponse
      */
-    public function update(Request $request, $teamId)
+    public function update(Request $request, int $teamId): RedirectResponse
     {
         $team = $this->teamRepo->getTeamById($teamId);
 
-        // Validation des données
+        // Validate the data
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string|max:510',
@@ -106,31 +109,29 @@ class TeamController extends Controller
         $team->update($validated);
 
         return redirect()->route('teams.show', $teamId)
-            ->with('success', 'Équipe mise à jour avec succès.');
+            ->with('success', 'Team updated successfully.');
     }
 
     /**
-     * Deletes a team from a competition if the authenticated user is authorized.
+     * Delete a team from a competition if the authenticated user is authorized.
      *
-     * @param int $competitionId The ID of the competition.
      * @param int $teamId The ID of the team to be deleted.
      * @return RedirectResponse Redirects to the teams index page with a success or error message.
      */
-    public function destroy($teamId)
+    public function destroy(int $teamId): RedirectResponse
     {
         $team = $this->teamRepo->getTeamById($teamId);
 
-        // Vérifie si l'utilisateur connecté est le coach de l'équipe ou un admin
+        // Check if the authenticated user is the coach of the team or an admin
         /*$user = auth()->user();
         if (Gate::denies('delete-team', $team)) {
             return redirect()->route('teams.index', $team->id_competition)
-                ->with('error', 'Vous n\'avez pas l\'autorisation de supprimer cette équipe.');
+                ->with('error', 'You do not have permission to delete this team.');
         }*/
 
         $team->delete();
 
         return redirect()->route('teams.index', $team->id_competition)
-            ->with('success', 'Équipe supprimée avec succès.');
+            ->with('success', 'Team deleted successfully.');
     }
-
 }
