@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RankingController;
+use App\Http\Controllers\TeamController;
 
 Route::get('/', function () {
     $competitions = Competition::all();
@@ -98,6 +99,28 @@ Route::post('/competitions/{competition}/challenges/{challenge}/submit', [Submis
 /* thread */
 Route::get('/thread-discussions/{id}', [DiscussionThreadController::class, 'index']);
 
+/* team */
+// Display the list of teams
+Route::get('/competitions/teams/{id}', [TeamController::class, 'index'])->name('teams.index');
+
+// Show the details of a team
+Route::get('/teams/{id}', [TeamController::class, 'show'])->name('teams.show');
+
+// Show the form to create a new team
+Route::get('/teams/create/}', [TeamController::class, 'create'])->name('teams.create');
+
+// Store a new team
+Route::post('/teams', [TeamController::class, 'store'])->name('teams.store');
+
+// Show the form to edit a specific team
+Route::get('/teams/{id}/edit', [TeamController::class, 'edit'])->name('teams.edit');
+
+// Update a specific team
+Route::put('/teams/{id}', [TeamController::class, 'update'])->name('teams.update');
+
+// Delete a specific team
+Route::delete('/teams/{id}', [TeamController::class, 'destroy'])->name('teams.destroy');
+
 // Routes réservées aux admins
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/competitions', [CompetitionController::class, 'adminIndex'])->name('admin.competitions.index');
@@ -107,3 +130,4 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::put('/admin/competitions/{id}', [CompetitionController::class, 'update'])->name('admin.competitions.update');
     Route::delete('/admin/competitions/{id}', [CompetitionController::class, 'destroy'])->name('admin.competitions.destroy');
 });
+

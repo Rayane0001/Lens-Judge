@@ -69,4 +69,11 @@ class Team extends Model
     {
         return $this->submissions->where('is_correct', true)->count();
     }
+  /**
+   * Relation avec les scores (Score).
+   */
+  public function scores(): HasMany
+  {
+    return $this->hasMany(Score::class, 'id_team'); // Clé étrangère explicite
+  }
 }
