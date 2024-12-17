@@ -5,6 +5,7 @@ use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\CompetitionController;
 use App\Http\Controllers\DiscussionThreadController;
 use App\Http\Controllers\SubmissionController;
+use App\Http\Controllers\TestController;
 use App\Models\Competition;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -13,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RankingController;
 use App\Http\Controllers\TeamController;
+
 
 Route::get('/', function () {
     $competitions = Competition::all();
@@ -131,3 +133,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('/admin/competitions/{id}', [CompetitionController::class, 'destroy'])->name('admin.competitions.destroy');
 });
 
+Route::middleware(['auth', 'can:isAdmin'])->group(function () {
+    Route::get('challenges/{challenge}/tests', [TestController::class, 'index'])->name('tests.index');
+    Route::get('challenges/{challenge}/tests/create', [TestController::class, 'create'])->name('tests.create');
+    Route::post('challenges/{challenge}/tests', [TestController::class, 'store'])->name('tests.store');
+    Route::delete('tests/{test}', [TestController::class, 'destroy'])->name('tests.destroy');
+});
+
+// Define the route for submitting a program
+Route::post('/competitions/{competition}/challenges/{challenge}/submit', [SubmissionController::class, 'store'])->name('competitions.challenges.submit');
+Route::get('/competitions/{competition}/challenges/{challenge}', [ChallengeController::class, 'show'])->name('competitions.challenges.show');

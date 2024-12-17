@@ -24,15 +24,17 @@ class ScoreSeeder extends Seeder
 
         foreach ($submissions as $s) {
             $test = Test::find($s->id_test);
-            $idChallenge = $test->challenge->id;
-            if (!in_array([$s->id_team, $idChallenge], $processedScores)) {
-                $processedScores[] = [$s->id_team, $idChallenge];
+            if ($test && $test->challenge) {
+                $idChallenge = $test->challenge->id;
+                if (!in_array([$s->id_team, $idChallenge], $processedScores)) {
+                    $processedScores[] = [$s->id_team, $idChallenge];
 
-                Score::factory()->count(1)->create([
-                    'id_team' => $s->id_team,
-                    'id_challenge' => $idChallenge,
-                    'value' => !$s->is_correct ? 0 : random_int(50, 100),
-                ]);
+                    Score::factory()->count(1)->create([
+                        'id_team' => $s->id_team,
+                        'id_challenge' => $idChallenge,
+                        'value' => !$s->is_correct ? 0 : random_int(50, 100),
+                    ]);
+                }
             }
         }
     }

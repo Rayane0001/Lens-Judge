@@ -11,16 +11,16 @@ class CompetitionController extends Controller
     /**
      * Afficher la compétition spécifique avec ses équipes et leurs données.
      */
-  public function show(string $idCompetition)
-  {
-    // Récupérer la compétition avec ses équipes
-    $competition = Competition::with(['teams'])
-        ->with(['challenges' => function ($query) use ($idCompetition) {
-          // Récupérer uniquement les colonnes nécessaires pour les challenges
-          $query->select('id', 'number', 'tries', 'time', 'is_correct', 'score', 'id_competition')
-              ->where('id_competition', $idCompetition);
-        }])
-        ->findOrFail($idCompetition);
+    public function show(string $idCompetition)
+    {
+        // Récupérer la compétition avec ses équipes
+        $competition = Competition::with(['teams'])
+            ->with(['challenges' => function ($query) use ($idCompetition) {
+                // Récupérer uniquement les colonnes nécessaires pour les challenges
+                $query->select('id', 'number', 'tries', 'time', 'is_correct', 'score', 'id_competition')
+                    ->where('id_competition', $idCompetition);
+            }])
+            ->findOrFail($idCompetition);
 
         $user = auth()->user();
 
@@ -43,15 +43,18 @@ class CompetitionController extends Controller
 
         // Ajouter les noms des problèmes
         $challengeNames = [
-          'prob-AccessPoints.pdf',
-          'prob-BrexitNegotiations.pdf',
-          'prob-CircuitBoardDesign.pdf',
-          'prob-DatePickup.pdf',
-          // Add more if needed
+            'prob-AccessPoints.pdf',
+            'prob-BrexitNegotiations.pdf',
+            'prob-CircuitBoardDesign.pdf',
+            'prob-DatePickup.pdf',
+            // Add more if needed
         ];
 
+        // Define the $challenge variable (example: get the first challenge)
+        $challenge = $competition->challenges->first();
+
         // Passer les données à la vue
-        return view('competitions.show', compact('competition', 'teams', 'challengeNames'));
+        return view('competitions.show', compact('competition', 'teams', 'challengeNames', 'challenge'));
     }
 
     /**

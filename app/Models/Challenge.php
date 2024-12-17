@@ -18,7 +18,7 @@ class Challenge extends Model
 
     public function tests()
     {
-        return $this->belongsToMany(Test::class, 'id_challenge');
+        return $this->hasMany(Test::class);
     }
 
     public function score()

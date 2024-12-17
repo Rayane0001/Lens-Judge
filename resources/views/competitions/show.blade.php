@@ -59,6 +59,23 @@
                     </table>
                 </div>
             </div>
+
+            <!-- Submit Program Button for Coaches -->
+            @can('submitProgram', $competition)
+                <div class="mb-4">
+                    <form action="{{ route('competitions.challenges.submit', [$competition->id, $challenge->id]) }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group">
+                            <label for="solution_file">Solution File</label>
+                            <input type="file" name="solution_file" id="solution_file" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">Submit Program</button>
+                    </form>
+                </div>
+            @endcan
+        @else
+            <div class="alert alert-danger">
+                You do not have permission to view this competition.
             <!-- Discussion Threads Section -->
             <div class="card mb-4">
                 <div class="card-header bg-dark text-white">
@@ -82,7 +99,6 @@
                     @endif
                 </div>
             </div>
-
         @endcan
     </div>
 @endsection
