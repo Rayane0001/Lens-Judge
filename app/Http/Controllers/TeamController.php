@@ -14,7 +14,12 @@ class TeamController extends Controller
     public function show($competitionId, $teamId)
     {
         $competition = Competition::findOrFail($competitionId);
-        $team = Team::with(['participants', 'problems'])->findOrFail($teamId);
+        $team = Team::with('participants')->findOrFail($teamId);
+
+        // Vérifie si l'utilisateur peut voir les détails de l'équipe
+        if (Gate::denies('view-team', $team)) {
+            abort(403, 'Vous n\'avez pas accès aux détails de cette équipe.');
+        }
 
         return view('teams.show', compact('competition', 'team'));
     }

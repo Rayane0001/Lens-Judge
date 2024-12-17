@@ -1,14 +1,25 @@
-@if($role === 'admin')
-    <!-- Afficher des options d'administration -->
-    <button>Modifier l'équipe</button>
-    <button>Supprimer l'équipe</button>
-@elseif($role === 'coach')
-    <!-- Afficher des options pour le coach -->
-    <button>Gérer les participants</button>
-@elseif($role === 'contestant')
-    <!-- Afficher des informations pour le participant -->
-    <p>Problèmes résolus : {{ $team->solved_count }}</p>
-@else
-    <!-- Afficher des informations de spectateur -->
-    <p>Score total de l'équipe : {{ $team->score }}</p>
-@endif
+@extends('layouts.layout')
+
+@section('content')
+    <div class="container">
+        <h1>Créer une nouvelle équipe pour la compétition "{{ $competition->name }}"</h1>
+
+        <form action="{{ route('teams.store', $competition->id) }}" method="POST">
+            @csrf
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Nom de l'équipe</label>
+                <input type="text" name="name" id="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="country_code" class="form-label">Code pays</label>
+                <input type="text" name="country_code" id="country_code" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Créer l'équipe</button>
+        </form>
+
+        <a href="{{ route('teams.index', $competition->id) }}" class="btn btn-secondary mt-3">Retour à la liste des équipes</a>
+    </div>
+@endsection

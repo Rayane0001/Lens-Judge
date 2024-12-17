@@ -162,3 +162,7 @@ Route::prefix('competitions/{competitionId}/teams')->group(function () {
     Route::put('/{teamId}', [TeamController::class, 'update'])->name('teams.update');
     Route::delete('/{teamId}', [TeamController::class, 'destroy'])->name('teams.destroy');
 });
+
+Route::middleware(['can:manage-competitions'])->group(function () {
+    Route::resource('competitions', CompetitionController::class);
+});
