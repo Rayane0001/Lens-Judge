@@ -7,18 +7,24 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * The DiscussionThread model represents a discussion thread entity.
+ * It includes attributes such as name, title, and creation date.
+ *
+ * Relationships:
+ * - Belongs to a competition.
+ * - Has many messages associated with it.
+ */
 class DiscussionThread extends Model
 {
     use HasFactory;
 
-    // Define the attributes that are mass assignable
     protected $fillable = [
         'name',
         'title',
         'date_creation',
     ];
 
-    // Casts the attributes to their respective data types
     protected $casts = [
         'name' => 'string',
         'title' => 'string',
@@ -27,8 +33,9 @@ class DiscussionThread extends Model
     ];
 
     /**
-     * Define the relationship between a Challenge and its Competition.
-     * Chaque challenge appartient à une compétition.
+     * Define an inverse one-to-many relationship with the Competition model.
+     *
+     * @return BelongsTo
      */
     public function competition(): BelongsTo
     {
@@ -36,7 +43,9 @@ class DiscussionThread extends Model
     }
 
     /**
-     * Relation avec les messages.
+     * Define a one-to-many relationship with the Message model.
+     *
+     * @return HasMany
      */
     public function messages(): HasMany
     {
