@@ -1,6 +1,12 @@
+# Information Complémentaires 
+
+Nous avons utilisé l'IA dans notre développement pour accélérer notre cadence de travails et nous aider à régler certains problèmes (Par exemple CSS) 
+
+
 # MCD
 
 ```plantuml
+
 hide empty members
 
 scale 1000 width
@@ -189,7 +195,47 @@ Score "1" --> "0..*" Challenge : "wrote on"
 Score "1" --> "0..*" Team : "wrote"
 Message "1" --> "0..*" DiscussionThread : "wrote on"
 Message "1" --> "0..*" User : "wrote"
+
+
+| Tâche                                             | Prénom                  | Fini  |
+|---------------------------------------------------|-------------------------|-------|
+| Création du Gitlab                                | Clément                 | oui   |
+| Création du modèle challenge                      | Romain                  | oui   |
+|Création d'un compte Utilisateur avec plus de droit| Rayane                  | oui   |
+| Création du modèle équipe                         | Romain                  | oui   |
+| Création et maintenance de la BDD                 | Romain                  | oui   |
+| Création modèle test                              | Rayane et Théo          | oui   |
+| Création modèle soumission                        | Clément et Théo         | oui   |
+| Création modèle page d'accueil                    | Rayane                  | oui   |
+| Création modèle page contact                      | Rayane                  | oui   |
+| Création de login et du register                  | Rayane                  | oui   |
+|Création de la page pour gérer la liste des compétitions | Romain            | oui   |
+| Création du Style                                 | Théo                    | oui   |
+| Mettre des droits d'accès avec Fortify            | Clément                 | oui   |
+| Faire le classement                               | Rayane                  | oui   |
+| Afficher et modifier le profil d'un utilisateur   | Clément                 | oui   |
+| Faire les tests                                   | Rayane                  | non   |
+| Diagramme de classe                               | Romain                  | oui   |
+| Le fil de discussion                              | Romain                  | oui   |
+| Correction de la BDD                              | Romain et Clément       | oui   |
+| ReadMe                                            | Théo                    | oui   |
+| Création du Modèle de message                     | Clément                 | oui   |
+
+
 @enduml
 ```
+
+
+
+# Portfolio
+
+| Romain     | Théo      | Rayane    | Clément   |
+|------------|-----------|-----------|-----------|
+| à changer  | à changer | à changer | à changer |
+
+
+
+
+
 
 
