@@ -10,8 +10,12 @@ return new class extends Migration {
         Schema::create('teams', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->integer('score')->default(0); // Ajoute cette ligne
-            $table->foreignId('competition_id')->constrained()->onDelete('cascade'); // Ajoute cette ligne pour la clé étrangère
+            $table->date('creation_date');
+            $table->text('description')->nullable();
+            $table->string('visuel')->nullable();
+            $table->integer('score')->default(0);
+            $table->foreignId('id_competition')->constrained('competitions')->onDelete('cascade');
+            $table->foreignId('id_coach')->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });
     }
