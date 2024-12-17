@@ -28,9 +28,7 @@
                             <th scope="col">Country</th>
                             <th scope="col">Team</th>
                             <th scope="col">Score</th>
-                            @foreach(range('A', 'K') as $letter)
-                                <th scope="col">{{ $letter }}</th>
-                            @endforeach
+                            <th scope="col">Solved Problems</th>
                         </tr>
                         </thead>
                         <tbody>

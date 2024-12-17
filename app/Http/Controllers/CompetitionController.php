@@ -11,37 +11,37 @@ class CompetitionController extends Controller
     /**
      * Afficher la compétition spécifique avec ses équipes et leurs données.
      */
-  public function show(string $idCompetition)
-  {
-    // Récupérer la compétition avec ses équipes
-    $competition = Competition::with(['teams'])
-        ->with(['challenges' => function ($query) use ($idCompetition) {
-          // Récupérer uniquement les colonnes nécessaires pour les challenges
-          $query->select('id', 'number', 'tries', 'time', 'solved', 'score', 'id_competition')
-              ->where('id_competition', $idCompetition);
-        }])
-        ->findOrFail($idCompetition);
+    public function show($competitionId)
+    {
+        $competition = Competition::with([
+            'teams' => function ($query) {
+                $query->withCount(['submissions as solved_problems' => function ($query) {
+                    $query->where('is_correct', true);
+                }])
+                    ->withSum('submissions as total_score', 'solution'); // Replace 'solution' with the actual column name for scores.
+            }
+        ])->findOrFail($competitionId);
 
         $user = auth()->user();
 
-        // Vérifie si l'utilisateur est authentifié
+        // Check if the user is authenticated
         if (!$user) {
-            abort(403, 'Accès interdit');
+            abort(403, 'Access denied');
         }
 
-        // Vérifie si l'utilisateur est admin, coach ou participant
+        // Check if the user is admin, coach, or participant
         if (!in_array($user->role, ['admin', 'coach', 'participant'])) {
-            abort(403, 'Accès interdit');
+            abort(403, 'Access denied');
         }
 
-        // Préparation des données des équipes
+        // Prepare team data
         $teams = $competition->teams->map(function ($team) {
-            $team->solved_count = $team->submissions->where('solved', true)->count();
-            $team->score = $team->submissions->sum('score');
+            $team->solved_count = $team->submissions->where('is_correct', true)->count();
+            $team->score = $team->submissions->sum('solution'); // Replace 'solution' with the actual column name for scores.
             return $team;
         })->sortByDesc('score')->values();
 
-        // Passer les données à la vue
+        // Pass data to the view
         return view('competitions.show', compact('competition', 'teams'));
     }
 

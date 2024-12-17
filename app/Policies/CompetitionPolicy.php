@@ -19,9 +19,12 @@ class CompetitionPolicy
     }
 
     /**
-     * Vérifie si l'utilisateur peut gérer les compétitions (administrateur).
+     * Determine whether the user can manage competitions.
+     *
+     * @param  \App\Models\User  $user
+     * @return bool
      */
-    public function manage(User $user)
+    public function manageCompetition(User $user): bool
     {
         return $user->isAdmin();
     }

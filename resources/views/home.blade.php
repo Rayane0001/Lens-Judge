@@ -8,15 +8,15 @@
 
     <!-- Section Liste des Compétitions -->
     <div class="container mt-4">
-        <div class="card">
-            <div class="card-header bg-primary text-white">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-primary text-white rounded-4">
                 <h3><i class="fa fa-trophy" aria-hidden="true"></i> Compétitions disponibles</h3>
             </div>
             <div class="card-body">
                 <ul class="list-group">
                     @forelse ($competitions as $competition)
-                        <li class="list-group-item">
-                            <a href="{{ route('competitions.show', $competition->id) }}" class="font-weight-bold text-dark">
+                        <li class="list-group-item mb-3 rounded-3 shadow-sm">
+                            <a href="{{ route('competitions.show', $competition->id) }}" class="font-weight-bold text-dark hover-text-primary d-block mb-2">
                                 {{ $competition->name }}
                             </a>
                             <p class="mb-1 text-muted">{{ $competition->description }}</p>
@@ -33,4 +33,39 @@
             </div>
         </div>
     </div>
+
+    <!-- Section Gestion des Compétitions (réservée aux administrateurs) -->
+    @can('manage-competition')
+        <div class="container mt-4">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h3><i class="fa fa-cogs" aria-hidden="true"></i> Gestion des Compétitions</h3>
+                </div>
+                <div class="card-body">
+                    <a href="{{ route('competitions.create') }}" class="btn btn-success mb-2">
+                        <i class="fa fa-plus"></i> Créer une nouvelle compétition
+                    </a>
+                    <ul class="list-group">
+                        @foreach ($competitions as $competition)
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>{{ $competition->name }}</span>
+                                <div>
+                                    <a href="{{ route('competitions.edit', $competition->id) }}" class="btn btn-warning btn-sm">
+                                        <i class="fa fa-edit"></i> Modifier
+                                    </a>
+                                    <form action="{{ route('competitions.destroy', $competition->id) }}" method="POST" class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette compétition ?')">
+                                            <i class="fa fa-trash"></i> Supprimer
+                                        </button>
+                                    </form>
+                                </div>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        </div>
+    @endcan
 @endsection
