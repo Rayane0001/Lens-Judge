@@ -4,26 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\Team;
 use App\Models\Competition;
+use App\Repositories\ITeamRepository;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
 
 class TeamController extends Controller
 {
     /**
-     * Create a new controller instance.
-     *
-     * @param  \App\Repositories\ITeamRepository  $teamRepo
-     * @return void
-     */
-    public function __construct(private ITeamRepository $teamRepo) {}
-
-    /**
      * Display a listing of the teams for a specific competition.
      *
      * @param  int  $id
-     * @return \Illuminate\View\View
+     * @return View
      */
-    public function index(int $id)
+    public function index(int $id): View
     {
         $teams = $this->teamRepo->getTeams($id); // Using the repository to fetch teams
         return view('competitions.teams.index', compact('teams')); // Returning the view with teams
@@ -33,9 +29,9 @@ class TeamController extends Controller
      * Display the specified team.
      *
      * @param  int  $id
-     * @return \Illuminate\View\View
+     * @return View
      */
-    public function show(int $id)
+    public function show(int $id): View
     {
         $team = $this->teamRepo->getTeamById($id); // Fetching a single team by ID
         return view('competitions.teams.show', compact('team')); // Returning the view with the team details
@@ -44,9 +40,9 @@ class TeamController extends Controller
     /**
      * Show the form for creating a new team.
      *
-     * @return \Illuminate\View\View
+     * @return View
      */
-    public function create()
+    public function create(): View
     {
         return view('competitions.teams.create'); // Returning the view to create a new team
     }
@@ -54,10 +50,10 @@ class TeamController extends Controller
     /**
      * Store a newly created team in the database.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\RedirectResponse
+     * @param Request $request
+     * @return RedirectResponse
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
@@ -74,51 +70,25 @@ class TeamController extends Controller
      * Show the form for editing the specified team.
      *
      * @param  int  $id
-     * @return \Illuminate\View\View
+     * @return View
      */
-    public function edit(int $id)
+    public function edit(int $id): View
     {
         $team = $this->teamRepo->getTeamById($id); // Fetching the team for editing
         return view('competitions.teams.edit', compact('team')); // Returning the edit view with the team
     }
 
     /**
-     * Update the specified team in the database.
+     * Updates a team's information within a specific competition.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\RedirectResponse
-     */
-    public function update(Request $request, int $id)
-    {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-        ]);
-
-        $this->teamRepo->updateTeam($id, $data);
-
-        return redirect()->route('competitions.teams.show', $id)->with('success', 'Team updated successfully!');
-    }
-
-    /**
-     * Remove the specified team from the database.
+     * @param Request $request The HTTP request containing the team's updated data.
+     * @param int $competitionId The ID of the competition to which the team belongs.
+     * @param int $teamId The ID of the team to be updated.
+     * @return RedirectResponse Redirects to the teams index page with a success message upon successful update.
      *
-     * @param  int  $id
-     * @return \Illuminate\Http\RedirectResponse
+     * @throws ModelNotFoundException If the competition or team is not found.
      */
-    public function destroy(int $id)
-    {
-        $this->teamRepo->deleteTeam($id);
-
-        return redirect()->route('competitions.teams.index')->with('success', 'Team deleted successfully!');
-    }
-
-
-    /**
-     * Met à jour une équipe dans la base de données.
-     */
-    public function update(Request $request, $competitionId, $teamId)
+    public function update(Request $request, int $competitionId, int $teamId): RedirectResponse
     {
         $competition = Competition::findOrFail($competitionId);
         $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
@@ -137,9 +107,13 @@ class TeamController extends Controller
     }
 
     /**
-     * Supprime une équipe de la base de données (accessible uniquement aux admins et coaches).
+     * Deletes a team from a competition if the authenticated user is authorized.
+     *
+     * @param int $competitionId The ID of the competition.
+     * @param int $teamId The ID of the team to be deleted.
+     * @return RedirectResponse Redirects to the teams index page with a success or error message.
      */
-    public function destroy($competitionId, $teamId)
+    public function destroy(int $competitionId, int $teamId): RedirectResponse
     {
         $competition = Competition::findOrFail($competitionId);
         $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
@@ -157,10 +131,14 @@ class TeamController extends Controller
             ->with('success', 'Équipe supprimée avec succès.');
     }
 
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
     public function __construct()
     {
         // Autoriser tous les utilisateurs admin à gérer les équipes
         $this->middleware('role:admin')->only(['edit', 'destroy', 'addMember']);
     }
-
 }
