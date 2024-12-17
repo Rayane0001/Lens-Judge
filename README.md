@@ -96,10 +96,6 @@ Message -- DiscussionThread
 # MLD
 
 ```plantuml
-hide empty members
-
-scale 1000 width
-scale 700 height
 
 @startuml
 class "Challenge" {
@@ -201,5 +197,258 @@ Message "1" --> "0..*" DiscussionThread : "wrote on"
 Message "1" --> "0..*" User : "wrote"
 @enduml
 ```
+
+# Projet
+
+```plantuml
+
+@startuml
+
+@startuml
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class AppServiceProvider {
+   register(): 
+   boot(): 
+}
+class AuthServiceProvider {
+   policies: 
+   boot(): 
+}
+class BackedEnum {
+   value: 
+   from(value): 
+   tryFrom(value): 
+}
+class Challenge {
+   fillable: 
+   score(): 
+   tests(): 
+   competition(): 
+}
+class ChallengeController {
+   show(competitionId, challengeId): 
+}
+class ChallengePolicy {
+   submitSolution(user, challenge): 
+   view(user, challenge): 
+}
+class Competition {
+   fillable: 
+   challenges(): 
+   teams(): 
+}
+class CompetitionController {
+   store(request): 
+   edit(competition): 
+   show(idCompetition): 
+   create(): 
+   update(request, competition): 
+   destroy(competition): 
+   index(request): 
+}
+class CompetitionPolicy {
+   manage(user): 
+   viewReport(user, competition): 
+   viewCompetition(user, competition): 
+   view(user, competition): 
+}
+class CompetitionRepository {
+   find(id): 
+   all(): 
+}
+class Controller
+class CreateNewUser {
+   create(input): 
+}
+class DashboardController {
+   edit(): 
+   update(request): 
+   index(): 
+}
+class DiscussionThread {
+   casts: 
+   fillable: 
+   messages(): 
+   competition(): 
+}
+class DiscussionThreadController {
+   index(id): 
+}
+class FortifyServiceProvider {
+   register(): 
+   boot(): 
+}
+class ICompetitionRepository {
+   find(id): 
+   all(): 
+}
+class ITeamRepository {
+   getTeamById(id): 
+   deleteTeam(id): 
+   createTeam(data): 
+   updateTeam(id, data): 
+   getTeams(id): 
+}
+class Message {
+   timestamps: 
+   keyType: 
+   fillable: 
+   incrementing: 
+   primaryKey: 
+   user(): 
+   thread(): 
+}
+class PasswordValidationRules {
+   passwordRules(): 
+}
+class RankingController {
+   calculateRanking(submissions): 
+   index(competition): 
+}
+class ResetUserPassword {
+   reset(user, input): 
+}
+class Role
+class Score {
+   casts: 
+   fillable: 
+   team(): 
+   challenge(): 
+}
+class StringBackedEnum {
+   value: 
+   from(value): 
+   tryFrom(value): 
+}
+class Submission {
+   fillable: 
+   test(): 
+   team(): 
+   challenge(): 
+}
+class SubmissionController {
+   store(request, competition, challenge): 
+}
+class Team {
+   dates: 
+   fillable: 
+   table: 
+   coach(): 
+   submissions(): 
+   scores(): 
+   members(): 
+   competition(): 
+}
+class TeamController {
+   __construct(teamRepo): 
+   __construct(): 
+   teamRepo: 
+   store(request): 
+   edit(id): 
+   show(id): 
+   create(): 
+   update(request, id): 
+   update(request, competitionId, teamId): 
+   destroy(id): 
+   destroy(competitionId, teamId): 
+   index(id): 
+}
+class TeamPolicy {
+   manageMembers(user, team): 
+   updateVisual(user, team): 
+   updateDescription(user, team): 
+   view(user, team): 
+}
+class TeamRepository {
+   getTeamById(id): 
+   deleteTeam(id): 
+   createTeam(data): 
+   updateTeam(id, data): 
+   getTeams(id): 
+}
+class Test {
+   fillable: 
+   challenge(): 
+}
+class UnitEnum {
+   name: 
+   cases(): 
+}
+class UpdateUserPassword {
+   update(user, input): 
+}
+class UpdateUserProfileInformation {
+   update(user, input): 
+   updateVerifiedUser(user, input): 
+}
+class User {
+   hidden: 
+   casts: 
+   fillable: 
+   teams(): 
+   isSpectator(): 
+   messages(): 
+   isCoach(): 
+   isAdmin(): 
+   isContestant(): 
+}
+
+BackedEnum                    -[#008200,plain]-^  UnitEnum                     
+ChallengeController           -[#000082,plain]-^  Controller                   
+CompetitionController         -[#000082,plain]-^  Controller                   
+CompetitionRepository         -[#008200,dashed]-^  ICompetitionRepository       
+CreateNewUser                 -[#008200,dashed]-^  PasswordValidationRules      
+DashboardController           -[#000082,plain]-^  Controller                   
+DiscussionThreadController    -[#000082,plain]-^  Controller                   
+RankingController             -[#000082,plain]-^  Controller                   
+ResetUserPassword             -[#008200,dashed]-^  PasswordValidationRules      
+Role                          -[#008200,dashed]-^  BackedEnum                   
+StringBackedEnum              -[#008200,plain]-^  BackedEnum                   
+SubmissionController          -[#000082,plain]-^  Controller                   
+TeamController                -[#000082,plain]-^  Controller                   
+TeamRepository                -[#008200,dashed]-^  ITeamRepository              
+UpdateUserPassword            -[#008200,dashed]-^  PasswordValidationRules
+
+@enduml
+```
+# Portfolio
+
+Théo : https://gitlab.univ-artois.fr/theo_delaude/portfolio
+Rayane :
+Romain : https://gitlab.univ-artois.fr/romain_hannoir/portfolio-lens-judge
+Clément : 
+
+
+# Tableau des tâches
+
+| Tâche                                                    | Prénom            | Fini |
+|----------------------------------------------------------|-------------------|------| 
+| Création du Gitlab                                       | Clément           | oui  |
+| Création du modèle challenge                             | Romain            | oui  |
+| Création d'un compte Utilisateur avec plus de droit      | Rayane            | oui  |
+| Création du modèle équipe                                | Romain            | oui  |
+| Création et maintenance de la BDD                        | Romain            | oui  |
+| Création modèle test                                     | Rayane et Théo    | oui  |
+| Création modèle soumission                               | Clément et Théo   | oui  |
+| Création modèle page d'accueil                           | Rayane            | oui  |
+| Création modèle page contact                             | Rayane            | oui  |
+| Création de login et du register                         | Rayane            | oui  |
+| Création de la page pour gérer la liste des compétitions | Romain            | oui  |
+| Création du Style                                        | Théo              | oui  |
+| Mettre des droits d'accès avec Fortify                   | Clément           | oui  |
+| Faire le classement                                      | Rayane            | oui  |
+| Afficher et modifier le profil d'un utilisateur          | Clément           | oui  |
+| Faire les tests                                          | Rayane            | non  |
+| Diagramme de classe                                      | Romain            | oui  |
+| Le fil de discussion                                     | Romain            | oui  |
+| Correction de la BDD                                     | Romain et Clément | oui  |
+| ReadMe                                                   | Théo              | oui  |
+| Création du Modèle de message                            | Clément           | oui  |
+
+
+
 
 
