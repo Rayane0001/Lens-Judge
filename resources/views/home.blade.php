@@ -8,15 +8,15 @@
 
     <!-- Section Liste des Compétitions -->
     <div class="container mt-4">
-        <div class="card">
-            <div class="card-header bg-primary text-white">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-primary text-white rounded-4">
                 <h3><i class="fa fa-trophy" aria-hidden="true"></i> Compétitions disponibles</h3>
             </div>
             <div class="card-body">
                 <ul class="list-group">
                     @forelse ($competitions as $competition)
-                        <li class="list-group-item">
-                            <a href="{{ route('competitions.show', $competition->id) }}" class="font-weight-bold text-dark">
+                        <li class="list-group-item mb-3 rounded-3 shadow-sm">
+                            <a href="{{ route('competitions.show', $competition->id) }}" class="font-weight-bold text-dark hover-text-primary d-block mb-2">
                                 {{ $competition->name }}
                             </a>
                             <p class="mb-1 text-muted">{{ $competition->description }}</p>
