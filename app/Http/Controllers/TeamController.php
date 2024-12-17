@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Team;
 use App\Models\Competition;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class TeamController extends Controller
 {
@@ -64,6 +65,11 @@ class TeamController extends Controller
     {
         $competition = Competition::findOrFail($competitionId);
 
+        // Vérifie si l'utilisateur est un administrateur ou un coach
+        if (Gate::denies('create-team', $competition)) {
+            abort(403, 'Accès interdit');
+        }
+
         return view('teams.create', compact('competition'));
     }
 
@@ -96,6 +102,11 @@ class TeamController extends Controller
     {
         $competition = Competition::findOrFail($competitionId);
         $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
+
+        // Vérifie si l'utilisateur est coach ou admin
+        if (Gate::denies('edit-team', $team)) {
+            abort(403, 'Accès interdit');
+        }
 
         return view('teams.edit', compact('competition', 'team'));
     }
@@ -131,7 +142,7 @@ class TeamController extends Controller
 
         // Vérifie si l'utilisateur connecté est le coach de l'équipe ou un admin
         $user = auth()->user();
-        if (!$user->isAdmin() && $user->id !== $team->coach_id) {
+        if (Gate::denies('delete-team', $team)) {
             return redirect()->route('teams.index', $competition->id)
                 ->with('error', 'Vous n\'avez pas l\'autorisation de supprimer cette équipe.');
         }

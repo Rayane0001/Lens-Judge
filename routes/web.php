@@ -163,6 +163,7 @@ Route::prefix('competitions/{competitionId}/teams')->group(function () {
     Route::delete('/{teamId}', [TeamController::class, 'destroy'])->name('teams.destroy');
 });
 
-Route::middleware(['can:manage-competitions'])->group(function () {
+Route::middleware(['auth'])->group(function () {
     Route::resource('competitions', CompetitionController::class);
 });
+

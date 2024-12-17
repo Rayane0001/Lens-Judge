@@ -1,28 +1,36 @@
 <?php
 
+namespace App\Providers;
+
+use App\Models\User;
 use App\Models\Competition;
-use App\Models\Team;
-use App\Models\Challenge;
-use App\Policies\CompetitionPolicy;
-use App\Policies\TeamPolicy;
-use App\Policies\ChallengePolicy;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
 {
+    /**
+     * Register any authentication / authorization services.
+     */
     public function boot()
     {
         $this->registerPolicies();
 
-        // Enregistrement des policies
-        Gate::define('view-competition', [CompetitionPolicy::class, 'view']);
-        Gate::define('manage-competitions', [CompetitionPolicy::class, 'manage']);
-        Gate::define('view-report', [CompetitionPolicy::class, 'viewReport']);
-        Gate::define('view-team', [TeamPolicy::class, 'view']);
-        Gate::define('manage-members', [TeamPolicy::class, 'manageMembers']);
-        Gate::define('update-description', [TeamPolicy::class, 'updateDescription']);
-        Gate::define('update-visual', [TeamPolicy::class, 'updateVisual']);
-        Gate::define('view-challenge', [ChallengePolicy::class, 'view']);
-        Gate::define('submit-solution', [ChallengePolicy::class, 'submitSolution']);
+        // Définir les Gates pour les rôles
+
+        // Vérifie si l'utilisateur peut voir les compétitions
+        Gate::define('view-competition', function (User $user) {
+            return $user->role === 'admin' || $user->role === 'coach' || $user->role === 'contestant';
+        });
+
+        // Vérifie si l'utilisateur peut gérer les compétitions
+        Gate::define('manage-competition', function (User $user) {
+            return $user->role === 'admin';
+        });
+
+        // Vérifie si l'utilisateur peut gérer les équipes
+        Gate::define('manage-team', function (User $user, Team $team) {
+            return $user->role === 'admin' || $user->role === 'coach' && $team->coach_id === $user->id;
+        });
     }
 }
