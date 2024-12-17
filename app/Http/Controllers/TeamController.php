@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Challenge;
 use App\Models\Submission;
 use Illuminate\Http\Request;
-use Chartisan\PHP\Chartisan;
 
 class ProblemController extends Controller
 {
@@ -21,16 +20,18 @@ class ProblemController extends Controller
         // Logique de difficulté (fuzz)
         $difficulty = $this->mapDifficulty($prob->difficulty_level);
 
-        // Graphique des statistiques (exemple simple avec Chartisan)
-        $pieChart = Chartisan::build()
-            ->labels(['Accepted', 'Wrong', 'Total'])
-            ->dataset('Submissions', [$acceptedSubmissions, $totalSubmissions - $acceptedSubmissions, $totalSubmissions]);
+        // Vous pouvez calculer les statistiques ici ou préparer un autre format de graphique
+        // Exemple basique de statistiques sans Chartisan
+        $statistics = [
+            'total' => $totalSubmissions,
+            'accepted' => $acceptedSubmissions,
+            'rejected' => $totalSubmissions - $acceptedSubmissions,
+        ];
 
         return view('problems.show', [
             'prob' => $prob,
-            'total' => $totalSubmissions,
-            'fuzz' => $difficulty,
-            'pie' => $pieChart,
+            'statistics' => $statistics,
+            'difficulty' => $difficulty,
         ]);
     }
 

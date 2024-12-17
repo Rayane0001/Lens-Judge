@@ -224,3 +224,12 @@ td[style*="red"] {
     background-color: red;
 }
 
+.text-orange {
+    color: #cd7f32 !important; /* Couleur bronze */
+}
+
+.bg-success-light {
+    background-color: #a8e6a3 !important; /* Vert clair */
+}
+
+

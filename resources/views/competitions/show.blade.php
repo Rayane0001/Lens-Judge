@@ -1,52 +1,62 @@
 @extends('layouts.layout')
 
-@section('content')
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="panel panel-default">
-                    <div class="panel-heading">
-                        <h3><i class="fa fa-trophy" aria-hidden="true"></i> {{ $competition->name }}</h3>
-                    </div>
-                    <div class="panel-body">
-                        <p>{{ $competition->description }}</p>
+@section('title', 'Competition - ' . $competition->name)
 
-                        <!-- Table for Leaderboard -->
-                        <h3><i class="fa fa-trophy" aria-hidden="true"></i> Leaderboard</h3>
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-striped">
-                                <thead>
-                                <tr>
-                                    <th>Rank</th>
-                                    <th>Team</th>
-                                    <th>Score</th>
-                                    @foreach(range('A', 'K') as $letter)
-                                        <th>{{ $letter }}</th>
-                                    @endforeach
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach($teams as $index => $team)
-                                    <tr class="leaderboard-row"
-                                        style="background-color: {{ $index == 0 ? 'gold' : ($team->is_solved ? 'lightgreen' : 'lightcoral') }}">
-                                        <td><strong>{{ $index + 1 }}</strong></td>
-                                        <td>
-                                            <img src="https://www.countryflags.io/{{ strtolower($team->country_code) }}/shiny/32.png" alt="{{ $team->country }}" />
-                                            {{ $team->name }}
-                                        </td>
-                                        <td><strong>{{ $team->score }}</strong></td>
-                                        @foreach($team->problems as $problem)
-                                            <td style="background-color: {{ $problem->solved ? 'green' : 'red' }}">
-                                                {{ $problem->score }} ({{ $problem->tries }} tries)
-                                            </td>
-                                        @endforeach
-                                    </tr>
-                                @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
+@section('content')
+    <div class="container mt-4">
+        <!-- Competition Title and Description -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h3>{{ $competition->name }} <i class="fa fa-trophy"></i></h3>
+            </div>
+            <div class="card-body">
+                <p>{{ $competition->description }}</p>
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h3><i class="fa fa-trophy"></i> Leaderboard</h3>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped text-center">
+                    <thead class="thead-dark">
+                    <tr>
+                        <th scope="col">Rank</th>
+                        <th scope="col">Team</th>
+                        <th scope="col">Score</th>
+                        @foreach(range('A', 'K') as $letter) <!-- Ajout des colonnes A, B, C, ... -->
+                        <th scope="col">{{ $letter }}</th>
+                        @endforeach
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($teams as $index => $team)
+                        @php
+                            // Définir la couleur en fonction du rang
+                            $rankColor = match(true) {
+                                $index + 1 <= 4 => 'text-warning', // Jaune
+                                $index + 1 <= 8 => 'text-secondary', // Gris
+                                $index + 1 <= 12 => 'text-orange', // Bronze
+                                default => 'text-white', // Blanc
+                            };
+                        @endphp
+                        <tr>
+                            <!-- Rank avec couleur -->
+                            <td class="{{ $rankColor }}">{{ $index + 1 }}</td>
+                            <td>{{ $team->name }}</td>
+                            <td>{{ $team->score }}</td>
+                            <!-- Affichage des résultats pour chaque problème -->
+                            @foreach($team->problems as $problem)
+                                <td style="background-color: {{ $problem->solved ? 'green' : 'red' }}">
+                                    {{ $problem->score }} ({{ $problem->tries }} tries)
+                                </td>
+                            @endforeach
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
