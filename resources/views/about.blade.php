@@ -1,7 +1,7 @@
 @extends('layouts.layout')
 
 @section('content')
-    <div class="banner mt-5 bg-primary text-white text-center py-5 mb-4 rounded">
+    <div class="banner mt-0 bg-primary text-white text-center py-5 mb-4 rounded">
         <h2 class="display-4">À propos</h2>
 
         <!-- Description -->
