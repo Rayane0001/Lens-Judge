@@ -22,6 +22,7 @@ class TeamFactory extends Factory
         'description' => $this->faker->paragraph,
         'visuel' => $this->faker->imageUrl(640, 480, 'teams', true, 'Faker'),
         'creation_date' => $this->faker->dateTimeBetween('-1 year', 'now'),
+        'country_code' => $this->faker->countryCode,
         'id_coach' => 1,
         'id_competition' => $competition,
     ];
