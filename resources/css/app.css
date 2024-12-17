@@ -1,6 +1,6 @@
 /* Styles globaux */
 body, html {
-    height: 100%;  /* S'assure que le body et html occupent toute la hauteur de la page */
+    height: 100%;
     margin: 0;
     padding: 0;
 }
@@ -9,12 +9,12 @@ body {
     background-color: #f8f9fa;
     font-family: Arial, sans-serif;
     display: flex;
-    flex-direction: column; /* Flexbox pour disposer les éléments verticalement */
+    flex-direction: column;
 }
 
 /* Contenu principal (prend toute la place restante) */
 main {
-    flex: 1;  /* Permet au contenu de prendre l'espace restant */
+    flex: 1;
 }
 
 /* Style pour le footer */
@@ -24,7 +24,7 @@ footer {
     text-align: center;
     padding: 10px 0;
     font-size: 14px;
-    margin-top: auto; /* Pousse le footer vers le bas */
+    margin-top: auto;
 }
 
 footer p {
@@ -225,11 +225,11 @@ td[style*="red"] {
 }
 
 .text-orange {
-    color: #cd7f32 !important; /* Couleur bronze */
+    color: #cd7f32 !important;
 }
 
 .bg-success-light {
-    background-color: #a8e6a3 !important; /* Vert clair */
+    background-color: #a8e6a3 !important;
 }
 
 

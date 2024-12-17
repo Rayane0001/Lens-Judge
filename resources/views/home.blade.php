@@ -21,8 +21,9 @@
                             </a>
                             <p class="mb-1 text-muted">{{ $competition->description }}</p>
                             <small class="text-secondary">
-                                <i class="fa fa-calendar"></i> Débute le : {{ $competition->start_date }} |
-                                <i class="fa fa-clock"></i> Termine le : {{ $competition->end_date }}
+                                 <i class="fa fa-clock"></i> Se déroule le : {{ \Carbon\Carbon::parse($competition->registration_start_date)->format('d F Y, H:i') }}
+                                <i class="fa fa-clock"></i> Se déroule le : {{ \Carbon\Carbon::parse($competition->registration_end_date)->format('d F Y, H:i') }}
+                                <i class="fa fa-clock"></i> Se déroule le : {{ \Carbon\Carbon::parse($competition->competition_date)->format('d F Y, H:i') }}
                             </small>
                         </li>
                     @empty

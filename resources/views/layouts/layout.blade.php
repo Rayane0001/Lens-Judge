@@ -25,59 +25,7 @@
 <body>
 <div id="app">
     <!-- Barre de navigation -->
-    <nav class="navbar navbar-default navbar-static-top">
-        <div class="container">
-            <div class="navbar-header">
-                <!-- Bouton pour mobile -->
-                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#app-navbar-collapse">
-                    <span class="sr-only">Toggle Navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-
-                <!-- Titre / Logo -->
-                <a class="navbar-brand" href="{{ url('/') }}" style="color:gold;">
-                    LensJudge
-                </a>
-            </div>
-
-            <!-- Navigation Links -->
-            <div class="collapse navbar-collapse" id="app-navbar-collapse">
-                <!-- Partie gauche -->
-                <ul class="nav navbar-nav">
-                    <li><a href="{{ url('/') }}">Accueil</a></li>
-                    <li><a href="{{ url('/about') }}">À propos</a></li>
-                </ul>
-
-                <!-- Partie droite : Liens d'authentification -->
-                <ul class="nav navbar-nav navbar-right">
-                    @if (Auth::guest())
-                        <li><a href="{{ url('/login') }}">Login</a></li>
-                        <li><a href="{{ url('/register') }}">Register</a></li>
-                    @else
-                        <li class="dropdown">
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-                                {{ Auth::user()->name }} <span class="caret"></span>
-                            </a>
-                            <ul class="dropdown-menu" role="menu">
-                                <li>
-                                    <a href="{{ url('/logout') }}"
-                                       onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
-                                        Logout
-                                    </a>
-                                    <form id="logout-form" action="{{ url('/logout') }}" method="POST" style="display: none;">
-                                        {{ csrf_field() }}
-                                    </form>
-                                </li>
-                            </ul>
-                        </li>
-                    @endif
-                </ul>
-            </div>
-        </div>
-    </nav>
+    <x-header></x-header>
 
     <!-- Contenu principal -->
     <main class="py-4">
