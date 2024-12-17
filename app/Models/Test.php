@@ -18,6 +18,6 @@ class Test extends Model
 
     public function challenge(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(Challenge::class);
+        return $this->belongsTo(Challenge::class, 'id_challenge');
     }
 }
