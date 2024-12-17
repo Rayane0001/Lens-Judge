@@ -16,9 +16,8 @@ return new class extends Migration {
       $table->string('difficulty_level'); // Niveau de difficulté
       $table->text('description'); // Description détaillée
       $table->string('statement'); // Énoncé ou lien vers un énoncé
-      $table->foreignId('id_competition') // Clé étrangère vers 'competitions'
-      ->constrained('competitions') // Relation avec la table 'competitions'
-      ->onDelete('cascade'); // Suppression en cascade
+      $table->unsignedBigInteger('id_competition')->nullable(); // Ajouter la colonne
+      $table->foreign('id_competition')->references('id')->on('competitions')->onDelete('cascade');
       $table->timestamps(); // Champs created_at et updated_at
     });
   }

@@ -21,9 +21,7 @@
                             </a>
                             <p class="mb-1 text-muted">{{ $competition->description }}</p>
                             <small class="text-secondary">
-                                <i class="fa fa-calendar-alt" aria-hidden="true"></i> <span class="font-weight-bold">Inscription démarre :</span> {{ \Carbon\Carbon::parse($competition->registration_start_date)->format('d F Y, H:i') }}<br>
-                                <i class="fa fa-calendar-alt" aria-hidden="true"></i> <span class="font-weight-bold">Inscription finit :</span> {{ \Carbon\Carbon::parse($competition->registration_end_date)->format('d F Y, H:i') }}<br>
-                                <i class="fa fa-flag-checkered" aria-hidden="true"></i> <span class="font-weight-bold">Compétition :</span> {{ \Carbon\Carbon::parse($competition->competition_date)->format('d F Y, H:i') }}
+                                <i class="fa fa-clock"></i> Se déroule le : {{ \Carbon\Carbon::parse($competition->competition_date)->format('d F Y, H:i') }}
                             </small>
                         </li>
                     @empty

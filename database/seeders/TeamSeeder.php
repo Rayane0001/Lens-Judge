@@ -15,7 +15,7 @@ class TeamSeeder extends Seeder
      */
     public function run(): void
     {
-        Team::factory()->count(10)->create();
+        Team::factory()->count(50)->create();
         $teams = Team::all();
         foreach ($teams as $team) {
             $team->coach()->associate(User::query()->inRandomOrder()->first());
