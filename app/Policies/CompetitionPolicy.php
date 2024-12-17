@@ -33,4 +33,13 @@ class CompetitionPolicy
     {
         return $user->isAdmin() || $user->isCoach();
     }
+
+    /**
+     * Détermine si l'utilisateur peut voir la compétition.
+     */
+    public function viewCompetition(User $user, Competition $competition)
+    {
+        // Exemple : les rôles admin, coach et participant ont l'accès
+        return in_array($user->role, ['admin', 'coach', 'participant']);
+    }
 }

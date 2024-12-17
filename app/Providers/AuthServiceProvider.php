@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Competition;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use App\Policies\CompetitionPolicy;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -33,4 +34,8 @@ class AuthServiceProvider extends ServiceProvider
             return $user->role === 'admin' || $user->role === 'coach' && $team->coach_id === $user->id;
         });
     }
+
+    protected $policies = [
+        Competition::class => CompetitionPolicy::class,
+    ];
 }
