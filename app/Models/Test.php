@@ -15,9 +15,4 @@ class Test extends Model
         'output_link',
         'id_challenge',
     ];
-
-    public function challenge(): \Illuminate\Database\Eloquent\Relations\BelongsTo
-    {
-        return $this->belongsTo(Challenge::class);
-    }
 }

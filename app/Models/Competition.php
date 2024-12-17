@@ -42,6 +42,11 @@ class Competition extends Model
         return $this->hasMany(Team::class, 'id_competition');
     }
 
+    public function threads(): HasMany
+    {
+        return $this->hasMany(DiscussionThread::class, 'id_competition');
+    }
+
     /**
      * Relation with all submissions via teams.
      *

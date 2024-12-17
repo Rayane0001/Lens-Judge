@@ -39,7 +39,7 @@ class Challenge extends Model
      */
     public function tests(): BelongsToMany
     {
-        return $this->belongsToMany(Test::class);
+        return $this->hasMany(Test::class);
     }
 
     /**

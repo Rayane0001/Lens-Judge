@@ -38,11 +38,19 @@ class CompetitionPolicy
     }
 
     /**
-     * Determine if the user can view the competition.
+     * Determine whether the user can see the competition.
      */
     public function viewCompetition(User $user, Competition $competition)
     {
         // Example: roles admin, coach, and participant have access
         return in_array($user->role, ['admin', 'coach', 'participant']);
+    }
+
+    /**
+     * Determine whether the user can submit a program.
+     */
+    public function submitProgram(User $user, Competition $competition)
+    {
+        return $user->isCoach();
     }
 }

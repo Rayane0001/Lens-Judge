@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('input_link');
             $table->string('output_link');
-            $table->integer('id_challenge')->constrained('challenges')->onDelete('cascade');
+            $table->foreignId('id_challenge')->constrained('challenges')->onDelete('cascade');
             $table->timestamps();
         });
     }

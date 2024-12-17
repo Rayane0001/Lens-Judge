@@ -11,6 +11,6 @@ class SubmissionSeeder extends Seeder
 {
     public function run()
     {
-        Submission::factory()->count(10)->create();
+        Submission::factory()->count(100)->create();
     }
 }

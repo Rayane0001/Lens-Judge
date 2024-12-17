@@ -5,14 +5,24 @@ namespace App\Http\Controllers;
 use App\Models\Team;
 use App\Models\Competition;
 use App\Repositories\ITeamRepository;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class TeamController extends Controller
 {
+    /**
+     * Create a new controller instance.
+     *
+     * @param  \App\Repositories\ITeamRepository  $teamRepo
+     * @return void
+     */
+    public function __construct(private ITeamRepository $teamRepo) {
+        // Autoriser tous les utilisateurs admin à gérer les équipes
+        //$this->middleware('role:admin')->only(['edit', 'destroy', 'addMember']);
+
+    }
+
     /**
      * Display a listing of the teams for a specific competition.
      *
@@ -59,10 +69,14 @@ class TeamController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
         ]);
+        $data['creation_date'] = now();
+        $data['id_competition'] = 1;
+        $data['id_coach'] = 1;
+        $data['visuel'] = "https://via.placeholder.com/640x480.png/00ffaa?text=teams+Faker+iste";
 
         $this->teamRepo->createTeam($data); // Creating the team using the repository
 
-        return redirect()->route('competitions.teams.index')->with('success', 'Team created successfully!');
+        return redirect()->route('teams.show', 1)->with('success', 'Team created successfully!');
     }
 
     /**
@@ -78,27 +92,21 @@ class TeamController extends Controller
     }
 
     /**
-     * Updates a team's information within a specific competition.
-     *
-     * @param Request $request The HTTP request containing the team's updated data.
-     * @param int $competitionId The ID of the competition to which the team belongs.
-     * @param int $teamId The ID of the team to be updated.
-     * @return RedirectResponse Redirects to the teams index page with a success message upon successful update.
-     *
-     * @throws ModelNotFoundException If the competition or team is not found.
+     * Met à jour une équipe dans la base de données.
      */
-    public function update(Request $request, int $competitionId, int $teamId): RedirectResponse
+    public function update(Request $request, $teamId)
     {
-        $competition = Competition::findOrFail($competitionId);
-        $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
+        $team = $this->teamRepo->getTeamById($teamId);
+
+        // Validation des données
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'country_code' => 'required|string|size:2',
+            'description' => 'required|string|max:510',
         ]);
         $team->update($validated);
 
-        return redirect()->route('teams.index', $competition->id)
-            ->with('success', 'Team updated successfully.');
+        return redirect()->route('teams.show', $teamId)
+            ->with('success', 'Équipe mise à jour avec succès.');
     }
 
     /**
@@ -108,32 +116,21 @@ class TeamController extends Controller
      * @param int $teamId The ID of the team to be deleted.
      * @return RedirectResponse Redirects to the teams index page with a success or error message.
      */
-    public function destroy(int $competitionId, int $teamId): RedirectResponse
+    public function destroy($teamId)
     {
-        $competition = Competition::findOrFail($competitionId);
-        $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
+        $team = $this->teamRepo->getTeamById($teamId);
 
-        // Verify if the authenticated user is the coach of the team or an admin
-        $user = auth()->user();
+        // Vérifie si l'utilisateur connecté est le coach de l'équipe ou un admin
+        /*$user = auth()->user();
         if (Gate::denies('delete-team', $team)) {
-            return redirect()->route('teams.index', $competition->id)
-                ->with('error', 'You are not authorized to delete this team.');
-        }
+            return redirect()->route('teams.index', $team->id_competition)
+                ->with('error', 'Vous n\'avez pas l\'autorisation de supprimer cette équipe.');
+        }*/
 
         $team->delete();
 
-        return redirect()->route('teams.index', $competition->id)
-            ->with('success', 'Team deleted successfully.');
+        return redirect()->route('teams.index', $team->id_competition)
+            ->with('success', 'Équipe supprimée avec succès.');
     }
 
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-    public function __construct()
-    {
-        // Allow all admin users to manage teams
-        $this->middleware('role:admin')->only(['edit', 'destroy', 'addMember']);
-    }
 }

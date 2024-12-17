@@ -16,18 +16,16 @@ class MessageFactory extends Factory
      */
     protected $model = Message::class;
 
-    /**
-     * Define the default values for the model's attributes.
-     *
-     * @return array
-     */
-    public function definition(): array
-    {
-        return [
-            'id_user' => User::factory(),
-            'id_thread' => DiscussionThread::factory(),
-            'content' => implode(" ", $this->faker->randomElements(['skibidi', 'ohio', 'rizz', 'gyatt', 'bop', 'aura', 'rizzler', 'sigma', 'goon', 'lock in', 'edge', 'cooked', 'is this real', 'goat', 'diddy', 'alpha', 'beta', 'demure', 'gooner'], 10, true)),
-            'date' => $this->faker->date(),
-        ];
-    }
+  /**
+   * Définit les champs par défaut pour le modèle.
+   *
+   * @return array
+   */
+  public function definition(): array
+  {
+    return [
+        'content' => implode(" ", $this->faker->randomElements(['skibidi', 'ohio', 'rizz', 'gyatt', 'bop', 'aura', 'rizzler', 'sigma', 'goon', 'lock in', 'edge', 'cooked', 'is this real', 'goat', 'diddy', 'alpha', 'beta', 'demure', 'gooner'], 10, true)),
+        'date' => $this->faker->date(),
+    ];
+  }
 }

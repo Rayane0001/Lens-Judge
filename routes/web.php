@@ -5,6 +5,7 @@ use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\CompetitionController;
 use App\Http\Controllers\DiscussionThreadController;
 use App\Http\Controllers\SubmissionController;
+use App\Http\Controllers\TestController;
 use App\Models\Competition;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -13,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RankingController;
 use App\Http\Controllers\TeamController;
+
 
 Route::get('/', function () {
     $competitions = Competition::all();
@@ -80,11 +82,13 @@ Route::middleware('auth')->group(function () {
 
 /* CRUD page */
 
-// Route to display all competitions
-Route::get('/competitions', [CompetitionController::class, 'index'])->name('competitions.index');
+/* page CRUD */
 
-// Route to display a specific competition and its details
-Route::get('/competitions/{competition}', [CompetitionController::class, 'show'])->name('competitions.show');
+// Route pour afficher toutes les compétitions
+Route::get('/competitions/{id}', [CompetitionController::class, 'show'])->name('competitions.show');
+Route::get('/competitions/{id}/edit', [CompetitionController::class, 'edit'])->name('competitions.edit');
+Route::get('/competitions/{id}/destroy', [CompetitionController::class, 'destroy'])->name('competitions.destroy');
+
 
 // Route to display the ranking of a competition
 Route::get('/competitions/{competition}/ranking', [RankingController::class, 'index'])->name('competitions.ranking');
@@ -96,7 +100,7 @@ Route::get('/competitions/{competition}/challenges/{challenge}', [ChallengeContr
 Route::post('/competitions/{competition}/challenges/{challenge}/submit', [SubmissionController::class, 'store'])->name('competitions.challenges.submit');
 
 /* thread */
-Route::get('/thread-discussions/{id}', [DiscussionThreadController::class, 'index']);
+Route::get('/thread-discussions/{id}', [DiscussionThreadController::class, 'index'])->name('thread');
 
 /* team */
 // Display the list of teams
@@ -115,10 +119,10 @@ Route::post('/teams', [TeamController::class, 'store'])->name('teams.store');
 Route::get('/teams/{id}/edit', [TeamController::class, 'edit'])->name('teams.edit');
 
 // Update a specific team
-Route::put('/teams/{id}', [TeamController::class, 'update'])->name('teams.update');
+Route::put('/teams/{id}/update', [TeamController::class, 'update'])->name('teams.update');
 
 // Delete a specific team
-Route::delete('/teams/{id}', [TeamController::class, 'destroy'])->name('teams.destroy');
+Route::delete('/teams/{id}/destroy', [TeamController::class, 'destroy'])->name('teams.destroy');
 
 // Routes reserved for admins
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -129,3 +133,14 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::put('/admin/competitions/{id}', [CompetitionController::class, 'update'])->name('admin.competitions.update');
     Route::delete('/admin/competitions/{id}', [CompetitionController::class, 'destroy'])->name('admin.competitions.destroy');
 });
+
+Route::middleware(['auth', 'can:isAdmin'])->group(function () {
+    Route::get('challenges/{challenge}/tests', [TestController::class, 'index'])->name('tests.index');
+    Route::get('challenges/{challenge}/tests/create', [TestController::class, 'create'])->name('tests.create');
+    Route::post('challenges/{challenge}/tests', [TestController::class, 'store'])->name('tests.store');
+    Route::delete('tests/{test}', [TestController::class, 'destroy'])->name('tests.destroy');
+});
+
+// Define the route for submitting a program
+Route::post('/competitions/{competition}/challenges/{challenge}/submit', [SubmissionController::class, 'store'])->name('competitions.challenges.submit');
+Route::get('/competitions/{competition}/challenges/{challenge}', [ChallengeController::class, 'show'])->name('competitions.challenges.show');
