@@ -55,6 +55,20 @@
                     </table>
                 </div>
             </div>
+
+            <!-- Submit Program Button for Coaches -->
+            @can('submitProgram', $competition)
+                <div class="mb-4">
+                    <form action="{{ route('competitions.challenges.submit', [$competition->id, $challenge->id]) }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group">
+                            <label for="solution_file">Solution File</label>
+                            <input type="file" name="solution_file" id="solution_file" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">Submit Program</button>
+                    </form>
+                </div>
+            @endcan
             <!-- Discussion Threads Section -->
             <div class="card mb-4">
                 <div class="card-header bg-dark text-white">
@@ -78,7 +92,32 @@
                     @endif
                 </div>
             </div>
-
-        @endcan
+        @else
+            <div class="alert alert-danger">
+                You do not have permission to view this competition.
+                <!-- Discussion Threads Section -->
+                <div class="card mb-4">
+                    <div class="card-header bg-dark text-white">
+                        <h3><i class="fa fa-comments"></i> Discussion Threads</h3>
+                    </div>
+                    <div class="card-body">
+                        @if($competition->threads->isNotEmpty())
+                            <ul class="list-group">
+                                @foreach($competition->threads as $thread)
+                                    <li class="list-group-item">
+                                        <a href="{{ route('thread', $thread->id) }}" class="text-decoration-none">
+                                            <strong>{{ $thread->title }}</strong>
+                                        </a>
+                                        <p class="text-muted mb-1">{{ Str::limit($thread->description, 100) }}</p>
+                                        <span class="text-muted">Date creation: {{ $thread->creation_date }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @else
+                            <p class="text-muted">No discussion threads available yet.</p>
+                        @endif
+                    </div>
+                </div>
+                @endcan
     </div>
 @endsection
