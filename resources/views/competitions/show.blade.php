@@ -25,6 +25,7 @@
                         <thead class="thead-dark">
                         <tr>
                             <th scope="col">Rank</th>
+                            <th scope="col">Country</th>
                             <th scope="col">Team</th>
                             <th scope="col">Score</th>
                             @foreach(range('A', 'K') as $letter)
@@ -36,6 +37,7 @@
                         @foreach($teams as $index => $team)
                             <tr>
                                 <td class="{{ $index + 1 <= 4 ? 'text-warning' : 'text-white' }}">{{ $index + 1 }}</td>
+                                <td class="text-white"><img src="https://assets.hainaut.xyz/flag/{{ strtolower($team->country_code) ?? 'fr' }}.svg"></td>
                                 <td>
                                     <a href="{{ route('teams.show', [$competition->id, $team->id]) }}" class="text-decoration-none">
                                         {{ $team->name }}
