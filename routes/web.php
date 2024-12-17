@@ -155,6 +155,7 @@ Route::resource('competitions', CompetitionController::class);
 
 Route::prefix('competitions/{competitionId}/teams')->group(function () {
     Route::get('/', [TeamController::class, 'index'])->name('teams.index');
+    Route::get('/{teamId}', [TeamController::class, 'show'])->name('teams.show');
     Route::get('/create', [TeamController::class, 'create'])->name('teams.create');
     Route::post('/', [TeamController::class, 'store'])->name('teams.store');
     Route::get('/{teamId}/edit', [TeamController::class, 'edit'])->name('teams.edit');

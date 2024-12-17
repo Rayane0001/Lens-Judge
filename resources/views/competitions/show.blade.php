@@ -45,7 +45,11 @@
                         <tr>
                             <!-- Rank avec couleur -->
                             <td class="{{ $rankColor }}">{{ $index + 1 }}</td>
-                            <td>{{ $team->name }}</td>
+                            <td>
+                                <a href="{{ route('teams.show', [$competition->id, $team->id]) }}" class="text-decoration-none">
+                                    {{ $team->name }}
+                                </a>
+                            </td>
                             <td>{{ $team->score }}</td>
                             <!-- Affichage des résultats pour chaque problème -->
                             @foreach($team->problems as $problem)

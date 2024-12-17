@@ -1,59 +1,60 @@
 @extends('layouts.layout')
 
+@section('title', 'Détails de l\'équipe - ' . $team->name)
+
 @section('content')
-    <div class="container">
-        <div class="row">
-            <div class="col-md-14 col-md-offset-0">
-                <div class="panel panel-default">
-                    <div class="panel-heading">
-                        <h3><i class="fa fa-bar-chart" aria-hidden="true"></i> Team Stats</h3>
-                    </div>
-                    <div class="panel-body">
-                        <!-- Informations générales sur l'équipe -->
-                        <div class="page-header">
-                            <h1>
-                                <i class="fa fa-users" aria-hidden="true"></i> {{ $team->name }}
-                            </h1>
-                            <div class="well">
-                                <small>
-                                    Submissions: <span class="label label-primary"> {{ $totalSubmissions }} </span> <br>
-                                    Accuracy: <span class="label label-success"> {{ $accuracy }} %</span>
-                                </small>
-                            </div>
-                        </div>
+    <div class="container mt-4">
+        <!-- Titre -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h3>{{ $team->name }}</h3>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><strong>Nombre de participants :</strong> {{ $team->participants->count() }}</li>
+                    <li><strong>Nombre de problèmes résolus :</strong> {{ $team->solved_problems_count }}</li>
+                    <li><strong>Nombre de points :</strong> {{ $team->points }}</li>
+                </ul>
+            </div>
+        </div>
 
-                        <!-- Résumé des soumissions -->
-                        <h3><i class="fa fa-sticky-note" aria-hidden="true"></i> Summary</h3>
-                        <div class="well">
-                            <h5>Accepted Solutions: {{ $acceptedSubmissions }}</h5>
-                            <h5>Wrong Submissions: {{ $wrongSubmissions }}</h5>
-                            <h5>Compile Errors: {{ $compileErrors }}</h5>
-                            <h5>Time Limit Exceeded: {{ $timeLimitExceeded }}</h5>
-                            <h5>Run Errors: {{ $runErrors }}</h5>
-                        </div>
-                        <hr>
+        <!-- Liste des participants -->
+        <div class="card mb-4">
+            <div class="card-header bg-secondary text-white">
+                <h4>Liste des Participants</h4>
+            </div>
+            <div class="card-body">
+                @if($team->participants->isEmpty())
+                    <p>Aucun participant dans cette équipe.</p>
+                @else
+                    <ul class="list-group">
+                        @foreach($team->participants as $participant)
+                            <li class="list-group-item">{{ $participant->name }}</li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
+        </div>
 
-                        <!-- Liste des problèmes résolus -->
-                        <h3><i class="fa fa-check-square-o" aria-hidden="true"></i> Solved Problems</h3>
-                        @if($solvedProblems->isNotEmpty())
-                            @foreach($solvedProblems as $problem)
-                                <p>{{ $problem->name }}</p>
-                            @endforeach
-                        @else
-                            <p>No problems solved yet.</p>
-                        @endif
-                        <hr>
-
-                        <!-- Graphique des statistiques -->
-                        <h3><i class="fa fa-line-chart" aria-hidden="true"></i> Submission Graph</h3>
-                        <div>
-                            {!! Chartist::renderCanvas('teamSubmissionChart') !!}
-                        </div>
-                    </div>
-                </div>
+        <!-- Liste des problèmes (optionnel) -->
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h4>Problèmes Résolus</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    @foreach($team->problems as $problem)
+                        <li class="list-group-item">
+                            {{ $problem->name }} - Score : {{ $problem->score }} -
+                            @if($problem->solved)
+                                <span class="text-success">Résolu</span>
+                            @else
+                                <span class="text-danger">Non résolu</span>
+                            @endif
+                        </li>
+                    @endforeach
+                </ul>
             </div>
         </div>
     </div>
-    <!-- Scripts pour rendre les graphiques -->
-    {!! Chartist::renderScripts('teamSubmissionChart') !!}
 @endsection
