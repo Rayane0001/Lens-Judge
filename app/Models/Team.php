@@ -69,6 +69,6 @@ class Team extends Model
    */
   public function scores(): HasMany
   {
-    return $this->hasMany(Score::class, 'id_team'); // Clé étrangère explicite
+    return $this->hasMany(Score::class, 'id_team');
   }
 }

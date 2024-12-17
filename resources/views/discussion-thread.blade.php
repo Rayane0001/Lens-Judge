@@ -5,7 +5,6 @@
 @section('content')
     <div class="container my-5 pt-4">
         <h1 class="my-4">Date de création : {{ $thread->creation_date }}</h1>
-        <!-- Messages Table -->
         <table class="table table-striped">
             <thead>
             <tr>

@@ -58,7 +58,6 @@ class TeamController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            // Add other validation rules as needed
         ]);
 
         $this->teamRepo->createTeam($data); // Creating the team using the repository
@@ -92,18 +91,14 @@ class TeamController extends Controller
     {
         $competition = Competition::findOrFail($competitionId);
         $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
-
-        // Validation des données
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'country_code' => 'required|string|size:2',
         ]);
-
-        // Mise à jour des données
         $team->update($validated);
 
         return redirect()->route('teams.index', $competition->id)
-            ->with('success', 'Équipe mise à jour avec succès.');
+            ->with('success', 'Team updated successfully.');
     }
 
     /**
@@ -118,17 +113,17 @@ class TeamController extends Controller
         $competition = Competition::findOrFail($competitionId);
         $team = Team::where('competition_id', $competitionId)->findOrFail($teamId);
 
-        // Vérifie si l'utilisateur connecté est le coach de l'équipe ou un admin
+        // Verify if the authenticated user is the coach of the team or an admin
         $user = auth()->user();
         if (Gate::denies('delete-team', $team)) {
             return redirect()->route('teams.index', $competition->id)
-                ->with('error', 'Vous n\'avez pas l\'autorisation de supprimer cette équipe.');
+                ->with('error', 'You are not authorized to delete this team.');
         }
 
         $team->delete();
 
         return redirect()->route('teams.index', $competition->id)
-            ->with('success', 'Équipe supprimée avec succès.');
+            ->with('success', 'Team deleted successfully.');
     }
 
     /**
@@ -138,7 +133,7 @@ class TeamController extends Controller
      */
     public function __construct()
     {
-        // Autoriser tous les utilisateurs admin à gérer les équipes
+        // Allow all admin users to manage teams
         $this->middleware('role:admin')->only(['edit', 'destroy', 'addMember']);
     }
 }

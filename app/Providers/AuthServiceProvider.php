@@ -17,19 +17,19 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        // Définir les Gates pour les rôles
+        // Define Gates for roles
 
-        // Vérifie si l'utilisateur peut voir les compétitions
+        // Check if the user can view competitions
         Gate::define('view-competition', function (User $user) {
             return $user->role === 'admin' || $user->role === 'coach' || $user->role === 'contestant';
         });
 
-        // Vérifie si l'utilisateur peut gérer les compétitions
+        // Check if the user can manage competitions
         Gate::define('manage-competition', function (User $user) {
             return $user->role === 'admin';
         });
 
-        // Vérifie si l'utilisateur peut gérer les équipes
+        // Check if the user can manage teams
         Gate::define('manage-team', function (User $user, Team $team) {
             return $user->role === 'admin' || $user->role === 'coach' && $team->coach_id === $user->id;
         });

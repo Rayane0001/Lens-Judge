@@ -1,4 +1,4 @@
-/* Styles globaux */
+/* Global styles */
 body, html {
     height: 100%;
     margin: 0;
@@ -12,12 +12,12 @@ body {
     flex-direction: column;
 }
 
-/* Contenu principal (prend toute la place restante) */
+/* Main content (takes up the remaining space) */
 main {
     flex: 1;
 }
 
-/* Style pour le footer */
+/* Footer style */
 footer {
     background-color: #343a40;
     color: white;
@@ -31,27 +31,25 @@ footer p {
     margin: 0;
 }
 
+/* Specific styles for the competition list page */
 
-
-/* Styles spécifiques pour la page de la liste des compétitions */
-
-/* Espacement du titre */
+/* Title spacing */
 h1.my-4 {
     font-size: 2.5rem;
     font-weight: bold;
 }
 
-/* Tableau des challenges */
+/* Challenge table */
 .table th, .table td {
     vertical-align: middle;
 }
 
-/* Espacement des boutons (création, édition, suppression) */
+/* Spacing for buttons (create, edit, delete) */
 .btn-sm {
     padding: 5px 10px;
 }
 
-/* Marges et espacement du modal */
+/* Margins and spacing for the modal */
 .modal-header {
     background-color: #007bff;
     color: white;
@@ -66,7 +64,7 @@ h1.my-4 {
     padding: 1.5rem;
 }
 
-/* Formulaire dans les modaux */
+/* Form in modals */
 .modal-body .form-label {
     font-weight: bold;
 }
@@ -75,7 +73,7 @@ h1.my-4 {
     border-radius: 8px;
 }
 
-/* Bouton de création et édition */
+/* Create and edit button */
 .btn-primary {
     background-color: #007bff;
     border-color: #007bff;
@@ -86,7 +84,7 @@ h1.my-4 {
     border-color: #004085;
 }
 
-/* Bouton de suppression */
+/* Delete button */
 .btn-danger {
     background-color: #dc3545;
     border-color: #dc3545;
@@ -97,24 +95,25 @@ h1.my-4 {
     border-color: #bd2130;
 }
 
-/* Style des alertes et erreurs (si nécessaires) */
+/* Style for alerts and errors (if necessary) */
 .alert {
     margin-top: 20px;
 }
 
-/* Modal boutons de fermeture */
+/* Modal close buttons */
 .btn-close {
     background-color: transparent;
     border: none;
 }
-/* Titre de la page */
+
+/* Page title */
 h2 {
     font-size: 2rem;
     margin-bottom: 20px;
     font-weight: bold;
 }
 
-/* Style du formulaire */
+/* Form style */
 form {
     background-color: #f9f9f9;
     padding: 20px;
@@ -124,7 +123,7 @@ form {
     margin: 0 auto;
 }
 
-/* Champs du formulaire */
+/* Form fields */
 form label {
     font-weight: bold;
     font-size: 1rem;
@@ -146,7 +145,7 @@ form textarea {
     resize: vertical;
 }
 
-/* Bouton de soumission */
+/* Submit button */
 form button {
     background-color: #007bff;
     color: white;
@@ -162,7 +161,7 @@ form button:hover {
     background-color: #0056b3;
 }
 
-/* Styles d'alerte pour les erreurs */
+/* Alert styles for errors */
 .errors {
     color: #dc3545;
     margin-bottom: 20px;
@@ -231,5 +230,3 @@ td[style*="red"] {
 .bg-success-light {
     background-color: #a8e6a3 !important;
 }
-
-

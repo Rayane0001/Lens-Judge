@@ -11,7 +11,7 @@ class TeamPolicy
     use HandlesAuthorization;
 
     /**
-     * Vérifie si l'utilisateur peut voir les détails d'une équipe.
+     * Check if the user can view the details of a team.
      */
     public function view(User $user, Team $team)
     {
@@ -19,7 +19,7 @@ class TeamPolicy
     }
 
     /**
-     * Vérifie si l'utilisateur peut ajouter ou modifier un membre d'une équipe.
+     * Check if the user can add or edit a team member.
      */
     public function manageMembers(User $user, Team $team)
     {
@@ -27,7 +27,7 @@ class TeamPolicy
     }
 
     /**
-     * Vérifie si l'utilisateur peut modifier la description de l'équipe.
+     * Check if the user can update the team's description.
      */
     public function updateDescription(User $user, Team $team)
     {
@@ -35,7 +35,7 @@ class TeamPolicy
     }
 
     /**
-     * Vérifie si l'utilisateur peut ajouter ou modifier un visuel d'une équipe.
+     * Check if the user can add or update the team's visual.
      */
     public function updateVisual(User $user, Team $team)
     {

@@ -15,7 +15,7 @@ class DiscussionThreadSeeder extends Seeder
     {
         $discussions = DiscussionThread::factory()->count(10)->create();
         foreach ($discussions as $thread) {
-            $thread->id_competition = Competition::query()->inRandomOrder()->first()->id;  // Définir l'ID de la compétition
+            $thread->id_competition = Competition::query()->inRandomOrder()->first()->id;
             $thread->save();
         }
     }

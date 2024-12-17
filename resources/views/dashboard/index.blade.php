@@ -5,12 +5,10 @@
 @section('content')
     <div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
         <div class="card shadow-sm w-100" style="max-width: 600px;">
-            <!-- En-tête du tableau de bord -->
             <div class="card-header bg-primary text-white">
                 <h3 class="mb-0 text-center">Tableau de bord</h3>
             </div>
 
-            <!-- Corps du tableau de bord -->
             <div class="card-body">
                 <div class="row mb-3">
                     <div class="col-6">
@@ -38,7 +36,6 @@
                 </div>
             </div>
 
-            <!-- Bouton de modification -->
             <div class="card-footer text-center">
                 <a href="{{ route('dashboard.edit') }}" class="btn btn-outline-primary">
                     <i class="fa fa-edit"></i> Modifier

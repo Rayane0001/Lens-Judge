@@ -11,7 +11,7 @@ class ChallengePolicy
     use HandlesAuthorization;
 
     /**
-     * Vérifie si l'utilisateur peut voir les détails d'un challenge.
+     * Check if the user can view the details of a challenge.
      */
     public function view(User $user, Challenge $challenge)
     {
@@ -19,7 +19,7 @@ class ChallengePolicy
     }
 
     /**
-     * Vérifie si l'utilisateur peut soumettre une proposition de solution.
+     * Check if the user can submit a proposed solution.
      */
     public function submitSolution(User $user, Challenge $challenge)
     {

@@ -5,7 +5,7 @@
 @section('content')
     <div class="container mt-4">
         @can('view-competition', $competition)
-            <!-- Competition Title and Description -->
+
             <div class="card mb-4">
                 <div class="card-header bg-dark text-white">
                     <h3>{{ $competition->name }} <i class="fa fa-trophy"></i></h3>
@@ -15,7 +15,7 @@
                 </div>
             </div>
 
-            <!-- Leaderboard -->
+
             <div class="card mb-4">
                 <div class="card-header bg-dark text-white">
                     <h3><i class="fa fa-trophy"></i> Leaderboard</h3>

@@ -10,19 +10,19 @@ class LeaderboardSeeder extends Seeder
 {
     public function run(): void
     {
-        // Suppression des anciennes données
+        // Deleting old data
         DB::table('teams')->truncate();
         DB::table('submissions')->truncate();
 
-        // Ajouter une compétition fictive (si nécessaire)
+        // Adding a fictional competition (if necessary)
         $competition = Competition::first() ?: Competition::create([
-            'name' => 'Competition Test', // Nom de la compétition
-            'description' => 'Compétition fictive pour tester le site.', // Description de la compétition
+            'name' => 'Competition Test', // Name of the competition
+            'description' => 'Fictional competition to test the site.', // Description of the competition
             'start_date' => now(),
             'end_date' => now()->addDays(7),
         ]);
 
-        // Ajout d'équipes fictives avec association à la compétition
+        // Adding fictional teams associated with the competition
         $teams = [
             ['name' => 'GBR Treenity University of Cambridge', 'score' => 1323, 'rank' => 1],
             ['name' => 'GBR Los Patrons University of Oxford', 'score' => 1145, 'rank' => 2],
@@ -31,22 +31,22 @@ class LeaderboardSeeder extends Seeder
         ];
 
         foreach ($teams as $team) {
-            // Insertion des équipes avec la compétition associée
+            // Inserting teams with the associated competition
             $teamId = DB::table('teams')->insertGetId([
                 'name' => $team['name'],
                 'score' => $team['score'],
-                'id_competition' => $competition->id, // Association à la compétition
+                'id_competition' => $competition->id, // Associating with the competition
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
 
-            // Submissions fictives pour chaque équipe
+            // Fictional submissions for each team
             for ($i = 0; $i < 10; $i++) {
                 DB::table('submissions')->insert([
                     'team_id' => $teamId,
                     'problem_number' => $i + 1,
                     'tries' => rand(1, 5),
-                    'time' => rand(10, 300), // temps en minutes
+                    'time' => rand(10, 300), // time in minutes
                     'created_at' => now(),
                     'updated_at' => now(),
                 ]);
@@ -54,4 +54,3 @@ class LeaderboardSeeder extends Seeder
         }
     }
 }
-

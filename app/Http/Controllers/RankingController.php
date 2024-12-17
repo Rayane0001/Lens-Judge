@@ -16,10 +16,10 @@ class RankingController extends Controller
      */
     public function index(Competition $competition): View
     {
-        // Récupérer toutes les soumissions pour cette compétition
+        // Retrieve all submissions for this competition
         $submissions = $competition->submissions()->with(['team', 'challenge'])->get();
 
-        // Calculer le classement
+        // Calculate the ranking
         $teams = $this->calculateRanking($submissions);
 
         return view('ranking.index', compact('competition', 'teams'));
@@ -39,7 +39,7 @@ class RankingController extends Controller
     {
         $ranking = [];
 
-        // Organiser les soumissions par équipe
+        // Organize submissions by team
         foreach ($submissions as $submission) {
             $teamId = $submission->team_id;
             if (!isset($ranking[$teamId])) {
@@ -51,23 +51,22 @@ class RankingController extends Controller
                 ];
             }
 
-            // Calculer le score (nombre de challenges réussis)
+            // Calculate the score (number of successful challenges)
             $ranking[$teamId]['submissions'][$submission->challenge_id] = $submission;
             if ($submission->result == 'success') {
                 $ranking[$teamId]['score']++;
-                $ranking[$teamId]['time'] += $submission->submission_date->timestamp; // Ajouter le temps de soumission
+                $ranking[$teamId]['time'] += $submission->submission_date->timestamp; // Add submission time
             }
         }
 
-        // Trier par score, puis par temps de soumission
+        // Sort by score, then by submission time
         uasort($ranking, function($a, $b) {
             if ($a['score'] == $b['score']) {
-                return $a['time'] <=> $b['time']; // Si égalité, on trie par temps
+                return $a['time'] <=> $b['time']; // If scores are equal, sort by time
             }
-            return $b['score'] <=> $a['score']; // Sinon, on trie par score
+            return $b['score'] <=> $a['score']; // Otherwise, sort by score
         });
 
         return $ranking;
     }
 }
-

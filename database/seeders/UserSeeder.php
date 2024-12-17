@@ -15,12 +15,11 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        // Créer les utilisateurs avec leurs rôles
         User::create([
             'name' => 'RayaneGod',
             'email' => 'rayane.god@example.com',
             'password' => Hash::make('password'),
-            'role' => 'admin', // Affecte directement le rôle
+            'role' => 'admin',
         ]);
 
         User::create([
@@ -37,7 +36,7 @@ class UserSeeder extends Seeder
             'role' => 'contestant',
         ]);
 
-        // Créer 10 utilisateurs supplémentaires avec des rôles aléatoires
+        // Create 10 additional users with random roles
         User::factory(10)->create()->each(function ($user) {
             $roles = ['admin', 'coach', 'contestant'];
             $user->update(['role' => $roles[array_rand($roles)]]);

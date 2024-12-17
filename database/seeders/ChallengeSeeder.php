@@ -12,7 +12,7 @@ class ChallengeSeeder extends Seeder
     {
         $competitions = Competition::all();
 
-        // Crée des challenges et les associe à une compétition
+        // Create challenges and associate them with a competition
         foreach ($competitions as $competition) {
             Challenge::factory()->count(5)->create([
                 'id_competition' => $competition->id,

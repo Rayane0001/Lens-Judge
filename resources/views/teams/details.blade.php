@@ -4,7 +4,6 @@
     <div class="container mt-4">
         <h1>Détails de l'équipe - {{ $team->name }}</h1>
 
-        <!-- Team Details -->
         <div class="card mb-4">
             <div class="card-header bg-info text-white">
                 <h3>{{ $team->name }}</h3>
@@ -18,7 +17,7 @@
             </div>
         </div>
 
-        <!-- List of Participants -->
+
         <div class="card mb-4">
             <div class="card-header bg-secondary text-white">
                 <h4>Liste des Participants</h4>
@@ -36,7 +35,6 @@
             </div>
         </div>
 
-        <!-- List of Solved Problems -->
         <div class="card mb-4">
             <div class="card-header bg-dark text-white">
                 <h4>Problèmes Résolus</h4>
@@ -57,8 +55,7 @@
             </div>
         </div>
 
-        <!-- Additional Options for Admins and Coaches -->
-        @if(auth()->user()->role == 'admin')  <!-- Vérification du rôle -->
+        @if(auth()->user()->role == 'admin')
         <div class="mt-4">
             <a href="{{ route('teams.edit', [$competition->id, $team->id]) }}" class="btn btn-warning">Modifier l'équipe</a>
             <form method="POST" action="{{ route('teams.destroy', [$competition->id, $team->id]) }}" style="display: inline;">
@@ -69,8 +66,8 @@
         </div>
         @endif
 
-        <!-- Option to Add a Member for Coaches -->
-        @if(auth()->user()->role == 'admin')  <!-- Vérification du rôle -->
+
+        @if(auth()->user()->role == 'admin')
         <div class="mt-4">
             <a href="{{ route('teams.addMember', [$competition->id, $team->id]) }}" class="btn btn-success">Ajouter un membre</a>
         </div>

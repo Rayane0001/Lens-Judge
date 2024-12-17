@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Gate;
 class CompetitionController extends Controller
 {
     /**
-     * Afficher la compétition spécifique avec ses équipes et leurs données.
+     * Specifically show the competition with its teams and data.
      */
     public function show($competitionId)
     {
@@ -29,7 +29,7 @@ class CompetitionController extends Controller
             abort(403, 'Access denied');
         }
 
-        // Check if the user is admin, coach, or participant
+        // Check if the user has the role of admin, coach, or participant
         if (!in_array($user->role, ['admin', 'coach', 'participant'])) {
             abort(403, 'Access denied');
         }
@@ -46,48 +46,48 @@ class CompetitionController extends Controller
     }
 
     /**
-     * Afficher toutes les compétitions.
+     * Show all competitions.
      */
     public function index(Request $request)
     {
-        // Récupérer les dates de début et fin de période depuis les paramètres GET (pour le filtre)
+        // Retrieve the start and end dates from GET parameters (for filtering)
         $startDate = $request->query('start_date');
         $endDate = $request->query('end_date');
 
-        // Construire la requête de base avec tri par date décroissante
+        // Build the base query with sorting by descending date
         $competitionsQuery = Competition::withCount(['teams', 'challenges'])
             ->orderBy('date_competition', 'desc');
 
-        // Appliquer le filtre par période si les dates sont fournies
+        // Apply the date filter if start and end dates are provided
         if ($startDate && $endDate) {
             $competitionsQuery->whereBetween('date_competition', [$startDate, $endDate]);
         }
 
-        // Exécuter la requête
+        // Execute the query
         $competitions = $competitionsQuery->get();
 
         return view('competitions.index', compact('competitions', 'startDate', 'endDate'));
     }
 
     /**
-     * Créer une nouvelle compétition.
+     * Show the form to create a new competition.
      */
     public function create()
     {
-        // Vérifier si l'utilisateur est administrateur
+        // Check if the user is an administrator
         if (Gate::denies('manage-competition')) {
-            abort(403, 'Accès interdit');
+            abort(403, 'Access denied');
         }
 
         return view('competitions.create');
     }
 
     /**
-     * Enregistrer une nouvelle compétition.
+     * Store a new competition in the database.
      */
     public function store(Request $request)
     {
-        // Validation des données
+        // Validate the input data
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'date_competition' => 'required|date',
@@ -95,28 +95,28 @@ class CompetitionController extends Controller
 
         Competition::create($validated);
 
-        return redirect()->route('competitions.index')->with('success', 'Compétition créée avec succès');
+        return redirect()->route('competitions.index')->with('success', 'Competition successfully created');
     }
 
     /**
-     * Modifier une compétition.
+     * Show the form to edit a competition.
      */
     public function edit(Competition $competition)
     {
-        // Vérifier si l'utilisateur est administrateur
+        // Check if the user is an administrator
         if (Gate::denies('manage-competition')) {
-            abort(403, 'Accès interdit');
+            abort(403, 'Access denied');
         }
 
         return view('competitions.edit', compact('competition'));
     }
 
     /**
-     * Mettre à jour une compétition.
+     * Update a competition in the database.
      */
     public function update(Request $request, Competition $competition)
     {
-        // Validation des données
+        // Validate the input data
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'date_competition' => 'required|date',
@@ -124,21 +124,21 @@ class CompetitionController extends Controller
 
         $competition->update($validated);
 
-        return redirect()->route('competitions.index')->with('success', 'Compétition mise à jour avec succès');
+        return redirect()->route('competitions.index')->with('success', 'Competition successfully updated');
     }
 
     /**
-     * Supprimer une compétition.
+     * Delete a competition from the database.
      */
     public function destroy(Competition $competition)
     {
-        // Vérifier si l'utilisateur est administrateur
+        // Check if the user is an administrator
         if (Gate::denies('manage-competition')) {
-            abort(403, 'Accès interdit');
+            abort(403, 'Access denied');
         }
 
         $competition->delete();
 
-        return redirect()->route('competitions.index')->with('success', 'Compétition supprimée avec succès');
+        return redirect()->route('competitions.index')->with('success', 'Competition successfully deleted');
     }
 }

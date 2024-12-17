@@ -35,7 +35,7 @@ class SubmissionController extends Controller
         $submission->id_competition = $competition->id;
         $submission->id_challenge = $challenge->id;
         $submission->submission_date = now();
-        $submission->solution_file = $submission->uploadSolution($request->file('solution_file')); // Stockage du fichier
+        $submission->solution_file = $submission->uploadSolution($request->file('solution_file'));
         $submission->result = 'pending';
         $submission->save();
 

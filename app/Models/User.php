@@ -12,33 +12,33 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    /*
-     * Les attributs assignables en masse.
+    /**
+     * The attributes that are mass assignable.
      */
     protected $fillable = [
         'name',
         'email',
         'password',
-        'role', // Ajouter le champ role
+        'role',
     ];
 
-    /*
-     * Les attributs masqués pour les tableaux JSON.
+    /**
+     * The attributes that should be hidden for JSON arrays.
      */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /*
-     * Les types des colonnes pour la conversion automatique.
+    /**
+     * The attributes that should be cast to native types.
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
 
     /**
-     * Relation many-to-many avec Team.
+     * Many-to-Many relationship with Team.
      */
     public function teams(): BelongsToMany
     {
@@ -46,7 +46,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Relation avec les messages.
+     * One-to-Many relationship with Messages.
      */
     public function messages(): HasMany
     {
@@ -54,7 +54,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Vérifie si l'utilisateur est un coach.
+     * Check if the user is a coach.
      */
     public function isCoach(): bool
     {
@@ -62,7 +62,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Vérifie si l'utilisateur est un participant.
+     * Check if the user is a contestant.
      */
     public function isContestant(): bool
     {
@@ -70,7 +70,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Vérifie si l'utilisateur est un administrateur.
+     * Check if the user is an admin.
      */
     public function isAdmin(): bool
     {
@@ -78,7 +78,7 @@ class User extends Authenticatable
     }
 
     /**
-     * Vérifie si l'utilisateur est un spectateur.
+     * Check if the user is a spectator.
      */
     public function isSpectator(): bool
     {
