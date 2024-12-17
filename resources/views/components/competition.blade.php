@@ -12,6 +12,7 @@
 
 
 <!--
+
 <div class="container">
     <h1 class="my-4">Competitions List</h1>
 
