@@ -4,40 +4,63 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Team extends Model
 {
-    use HasFactory;
+  use HasFactory;
 
-    protected $fillable = ['name', 'competition_id', 'country_code'];
+  protected $table = 'teams';
 
-    // Relation inverse avec Competition
-    public function competition()
-    {
-        return $this->belongsTo(Competition::class);
-    }
+  protected $fillable = [
+      'name',
+      'description',
+      'visuel',
+      'creation_date',
+      'id_competition',
+      'id_coach',
+  ];
 
-    // Relation avec les problèmes (résultats)
-    public function problems()
-    {
-        return $this->hasMany(Problem::class);
-    }
+  protected $dates = [ 'creation_date' ];
 
-    // Relation avec les participants
-    public function participants()
-    {
-        return $this->hasMany(Participant::class);
-    }
+  public function members(): HasMany
+  {
+      return $this->hasMany(User::class, 'id_team');
+  }
 
-    // Calculer le nombre total de problèmes résolus
-    public function getSolvedProblemsCountAttribute()
-    {
-        return $this->problems()->where('solved', true)->count();
-    }
+  public function coach(): BelongsTo
+  {
+    return $this->belongsTo(User::class, 'id_coach'); // Spécifiez explicitement la clé étrangère
+  }
 
-    // Calculer les points de l'équipe
-    public function getPointsAttribute()
-    {
-        return $this->problems()->sum('score');
-    }
+  public function submissions(): HasMany
+  {
+    return $this->hasMany(Submission::class, 'id_team');
+  }
+
+  // Définir la relation inverse avec la compétition
+  public function competition(): BelongsTo
+  {
+    return $this->belongsTo(Competition::class, 'id_competition');
+  }
+
+  /**
+   * Relation avec les scores (Score).
+   */
+  public function scores(): HasMany
+  {
+    return $this->hasMany(Score::class, 'id_team'); // Clé étrangère explicite
+  }
+
+  // Définir la relation avec les problèmes
+  public function challenges(): HasMany
+  {
+    return $this->hasMany(Challenge::class); // Relation un-à-plusieurs avec les challenges
+  }
+
+  public function problems(): HasMany
+  {
+    return $this->hasMany(Problem::class);
+  }
 }

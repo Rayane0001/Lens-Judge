@@ -16,7 +16,7 @@ class TeamFactory extends Factory
     return [
         'name' => $this->faker->unique()->company,
         'description' => $this->faker->paragraph,
-        'visual' => $this->faker->imageUrl(640, 480, 'team', true, 'Faker'),
+        'visuel' => $this->faker->imageUrl(640, 480, 'team', true, 'Faker'),
         'creation_date' => $this->faker->dateTimeBetween('-1 year', 'now'),
         'id_coach' => 1,
         'id_competition' => Competition::factory(),
