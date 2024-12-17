@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ChallengeController;
 use App\Http\Controllers\CompetitionController;
+use App\Http\Controllers\DiscussionThreadController;
 use App\Http\Controllers\SubmissionController;
 use App\Models\Competition;
 use App\Models\User;
@@ -95,3 +96,6 @@ Route::get('/competitions/{competition}/challenges/{challenge}', [ChallengeContr
 
 // Route pour soumettre une réponse pour un challenge
 Route::post('/competitions/{competition}/challenges/{challenge}/submit', [SubmissionController::class, 'store'])->name('competitions.challenges.submit');
+
+/* thread */
+Route::get('/thread-discussions/{id}', [DiscussionThreadController::class, 'index']);
