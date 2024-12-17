@@ -16,9 +16,15 @@
                 <ul class="list-group">
                     @forelse ($competitions as $competition)
                         <li class="list-group-item mb-3 rounded-3 shadow-sm">
-                            <a href="{{ route('competitions.show', $competition->id) }}" class="font-weight-bold text-dark hover-text-primary d-block mb-2">
-                                {{ $competition->name }}
-                            </a>
+
+                            <a href="{{ route('competitions.show', $competition->id) }}" class="btn btn-info btn-sm">View</a>
+                            <a href="{{ route('competitions.edit', $competition->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                            <form action="{{ route('competitions.destroy', $competition->id) }}" method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+
                             <p class="mb-1 text-muted">{{ $competition->description }}</p>
                             <small class="text-secondary">
                                 <i class="fa fa-clock"></i> Se déroule le : {{ \Carbon\Carbon::parse($competition->competition_date)->format('d F Y, H:i') }}
