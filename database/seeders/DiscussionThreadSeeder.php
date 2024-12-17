@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Competition;
 use App\Models\DiscussionThread;
 use Illuminate\Database\Seeder;
 
@@ -12,6 +13,10 @@ class DiscussionThreadSeeder extends Seeder
      */
     public function run(): void
     {
-        DiscussionThread::factory(10)->create();
+        $discussions = DiscussionThread::factory()->count(10)->create();
+        foreach ($discussions as $thread) {
+            $thread->id_competition = Competition::query()->inRandomOrder()->first()->id;  // Définir l'ID de la compétition
+            $thread->save();
+        }
     }
 }

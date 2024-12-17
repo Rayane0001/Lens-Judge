@@ -9,13 +9,22 @@ class Challenge extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['name', 'difficulty_level', 'statement', 'description', 'id_competition'];
+
     public function competition()
     {
-        return $this->belongsTo(Competition::class);  // Chaque challenge appartient à une compétition
+        return $this->belongsTo(Competition::class);
     }
 
-    public function submissions()
+    public function tests()
     {
-        return $this->hasMany(Submission::class);  // Un challenge peut avoir plusieurs soumissions
+        return $this->belongsToMany(Test::class);
+    }
+
+    public function score()
+    {
+        return $this->belongsTo(Test::class, 'score')
+            ->as('score')
+            ->withPivot('value');
     }
 }

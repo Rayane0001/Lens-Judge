@@ -4,36 +4,24 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Competition extends Model
 {
     use HasFactory;
 
-    // Define the attributes that are mass assignable
-    protected $fillable = [
-        'name',
-        'start_registration',
-        'end_registration',
-        'competition_date',
-        'description',
-        'visual',
-        'comp_report',
-    ];
+    // Les colonnes modifiables
+    protected $fillable = ['name', 'description', 'registration_start_date', 'registration_end_date', 'visual', 'report'];
 
-    // Casts the attributes to their respective data types
-    protected $casts = [
-        'name' => 'string',
-        'start_registration' => 'datetime',
-        'end_registration' => 'datetime',
-        'competition_date' => 'datetime',
-        'description' => 'string',
-        'visual' => 'string',
-        'comp_report' => 'string',
-    ];
-
-    // Relationships
-    public function teams()
+    public function challenges(): HasMany
     {
-        return $this->belongsToMany(Team::class);
+        return $this->hasMany(Challenge::class);
+    }
+
+    // Définir la relation avec les équipes
+    public function teams(): HasMany
+    {
+        return $this->hasMany(Team::class);
     }
 }
+
