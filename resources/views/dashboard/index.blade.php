@@ -3,17 +3,47 @@
 @section('title', 'Tableau de bord')
 
 @section('content')
-    <div class="container mt-5">
-        <div class="card">
-            <div class="card-header">
-                <h3>Tableau de bord</h3>
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+        <div class="card shadow-sm w-100" style="max-width: 600px;">
+            <!-- En-tête du tableau de bord -->
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0 text-center">Tableau de bord</h3>
             </div>
+
+            <!-- Corps du tableau de bord -->
             <div class="card-body">
-                <p><strong>Nom :</strong> {{ $user->name }}</p>
-                <p><strong>Email :</strong> {{ $user->email }}</p>
-                <p><strong>Date de création :</strong> {{ $user->created_at->format('d/m/Y') }}</p>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <p><strong>Nom :</strong></p>
+                    </div>
+                    <div class="col-6 text-right">
+                        <p>{{ $user->name }}</p>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <p><strong>Email :</strong></p>
+                    </div>
+                    <div class="col-6 text-right">
+                        <p>{{ $user->email }}</p>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <p><strong>Date de création :</strong></p>
+                    </div>
+                    <div class="col-6 text-right">
+                        <p>{{ $user->created_at->format('d/m/Y') }}</p>
+                    </div>
+                </div>
             </div>
-            <a href="{{ route('dashboard.edit') }}">Modifier</a>
+
+            <!-- Bouton de modification -->
+            <div class="card-footer text-center">
+                <a href="{{ route('dashboard.edit') }}" class="btn btn-outline-primary">
+                    <i class="fa fa-edit"></i> Modifier
+                </a>
+            </div>
         </div>
     </div>
 @endsection
