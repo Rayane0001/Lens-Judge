@@ -1,3 +1,4 @@
+<!-- Index page for listing tests in a challenge -->
 @extends('layouts.app')
 
 @section('content')

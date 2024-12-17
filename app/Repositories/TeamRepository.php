@@ -5,42 +5,47 @@ namespace App\Repositories;
 use App\Models\Team;
 use \Illuminate\Database\Eloquent\Collection;
 
+/**
+ * The TeamRepository class provides methods to interact with the Team model.
+ * It implements the ITeamRepository interface.
+ */
 class TeamRepository implements ITeamRepository
 {
     /**
-     * Get the competition's Team
+     * Get the competition's teams.
      *
+     * @param  int  $id
      * @return \Illuminate\Database\Eloquent\Collection
      */
     public function getTeams($id): Collection
     {
-        return Team::query()->where('id_competition', $id)->get();
+        return Team::query()->where('id_competition', $id)->get(); // Retrieve teams by competition ID
     }
 
     /**
-     * Récupère une équipe par son ID.
+     * Retrieve a team by its ID.
      *
      * @param  int  $id
      * @return \App\Models\Team
      */
     public function getTeamById(int $id): Team
     {
-        return Team::findOrFail($id);
+        return Team::findOrFail($id); // Retrieve a team by ID or fail
     }
 
     /**
-     * Crée une nouvelle équipe.
+     * Create a new team.
      *
      * @param  array  $data
      * @return \App\Models\Team
      */
     public function createTeam(array $data): Team
     {
-        return Team::create($data);
+        return Team::create($data); // Create a new team with the provided data
     }
 
     /**
-     * Met à jour une équipe existante.
+     * Update an existing team.
      *
      * @param  int  $id
      * @param  array  $data
@@ -48,20 +53,20 @@ class TeamRepository implements ITeamRepository
      */
     public function updateTeam(int $id, array $data): Team
     {
-        $team = $this->getTeamById($id);
-        $team->update($data);
+        $team = $this->getTeamById($id); // Retrieve the team by ID
+        $team->update($data); // Update the team with the provided data
         return $team;
     }
 
     /**
-     * Supprime une équipe.
+     * Delete a team.
      *
      * @param  int  $id
      * @return void
      */
     public function deleteTeam(int $id): void
     {
-        $team = $this->getTeamById($id);
-        $team->delete();
+        $team = $this->getTeamById($id); // Retrieve the team by ID
+        $team->delete(); // Delete the team
     }
 }
