@@ -8,18 +8,20 @@ use Illuminate\Database\Seeder;
 
 class ComposeSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
-    {
-        $teams = Team::all();
-        $users = User::all();
+  /**
+   * Run the database seeds.
+   */
+  public function run(): void
+  {
+    // Récupère toutes les équipes
+    $teams = Team::all();
+    $users = User::all();
 
-        $teams->each(function ($team) use ($users) {
-            foreach ($users->take(3) as $user) {
-                $team->users()->attach($user->id);
-            }
-        });
-    }
+    // Assigner 3 utilisateurs à chaque équipe
+    $teams->each(function ($team) use ($users) {
+      $users->take(3)->each(function ($user) use ($team) {
+        $user->update(['id_team' => $team->id]); // Assigner l'utilisateur à une équipe
+      });
+    });
+  }
 }
