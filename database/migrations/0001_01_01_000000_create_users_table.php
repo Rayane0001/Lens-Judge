@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Création de la table 'users'
+
         Schema::create('users', function (Blueprint $table) {
             $table->id(); // Identifiant unique
             $table->string('name'); // Nom de l'utilisateur
@@ -23,14 +23,14 @@ return new class extends Migration
             $table->timestamps(); // Champs created_at et updated_at
         });
 
-        // Création de la table 'password_reset_tokens'
+
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary(); // Email comme clé primaire
             $table->string('token'); // Token de réinitialisation
             $table->timestamp('created_at')->nullable(); // Date de création
         });
 
-        // Création de la table 'sessions'
+
         Schema::create('sessions', function (Blueprint $table) {
             $table->string('id')->primary(); // Identifiant unique de session
             $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('cascade'); // Clé étrangère vers users
@@ -46,7 +46,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        // Suppression des tables dans l'ordre inverse pour éviter les problèmes de contraintes
         Schema::dropIfExists('sessions');
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('users');

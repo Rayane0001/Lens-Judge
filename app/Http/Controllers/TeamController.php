@@ -7,6 +7,7 @@ use App\Models\Competition;
 use App\Repositories\ITeamRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
 
 class TeamController extends Controller
 {
@@ -26,9 +27,9 @@ class TeamController extends Controller
      * Display a listing of the teams for a specific competition.
      *
      * @param  int  $id
-     * @return \Illuminate\View\View
+     * @return View
      */
-    public function index(int $id)
+    public function index(int $id): View
     {
         $teams = $this->teamRepo->getTeams($id); // Using the repository to fetch teams
         return view('competitions.teams.index', compact('teams')); // Returning the view with teams
@@ -38,9 +39,9 @@ class TeamController extends Controller
      * Display the specified team.
      *
      * @param  int  $id
-     * @return \Illuminate\View\View
+     * @return View
      */
-    public function show(int $id)
+    public function show(int $id): View
     {
         $team = $this->teamRepo->getTeamById($id); // Fetching a single team by ID
         return view('competitions.teams.show', compact('team')); // Returning the view with the team details
@@ -49,9 +50,9 @@ class TeamController extends Controller
     /**
      * Show the form for creating a new team.
      *
-     * @return \Illuminate\View\View
+     * @return View
      */
-    public function create()
+    public function create(): View
     {
         return view('competitions.teams.create'); // Returning the view to create a new team
     }
@@ -59,15 +60,14 @@ class TeamController extends Controller
     /**
      * Store a newly created team in the database.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\RedirectResponse
+     * @param Request $request
+     * @return RedirectResponse
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            // Add other validation rules as needed
         ]);
         $data['creation_date'] = now();
         $data['id_competition'] = 1;
@@ -83,9 +83,9 @@ class TeamController extends Controller
      * Show the form for editing the specified team.
      *
      * @param  int  $id
-     * @return \Illuminate\View\View
+     * @return View
      */
-    public function edit(int $id)
+    public function edit(int $id): View
     {
         $team = $this->teamRepo->getTeamById($id); // Fetching the team for editing
         return view('competitions.teams.edit', compact('team')); // Returning the edit view with the team
@@ -103,8 +103,6 @@ class TeamController extends Controller
             'name' => 'required|string|max:255',
             'description' => 'required|string|max:510',
         ]);
-
-        // Mise à jour des données
         $team->update($validated);
 
         return redirect()->route('teams.show', $teamId)
@@ -112,7 +110,11 @@ class TeamController extends Controller
     }
 
     /**
-     * Supprime une équipe de la base de données (accessible uniquement aux admins et coaches).
+     * Deletes a team from a competition if the authenticated user is authorized.
+     *
+     * @param int $competitionId The ID of the competition.
+     * @param int $teamId The ID of the team to be deleted.
+     * @return RedirectResponse Redirects to the teams index page with a success or error message.
      */
     public function destroy($teamId)
     {

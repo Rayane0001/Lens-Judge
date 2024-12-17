@@ -3,10 +3,8 @@
 @section('title', 'Accueil')
 
 @section('content')
-    <!-- Section Bannière -->
     <x-banner title="Bienvenue" subtitle="Liste des compétitions de programmation" />
 
-    <!-- Section Liste des Compétitions -->
     <div class="container mt-4">
         <div class="card shadow-lg border-0 rounded-4">
             <div class="card-header bg-primary text-white rounded-4">
@@ -40,7 +38,6 @@
         </div>
     </div>
 
-    <!-- Section Gestion des Compétitions (réservée aux administrateurs) -->
     @can('manage-competition')
         <div class="container mt-4">
             <div class="card">

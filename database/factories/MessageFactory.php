@@ -9,12 +9,12 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class MessageFactory extends Factory
 {
-  /**
-   * Le nom du modèle associé à cette factory.
-   *
-   * @var string
-   */
-  protected $model = Message::class;
+    /**
+     * The name of the model associated with this factory.
+     *
+     * @var string
+     */
+    protected $model = Message::class;
 
   /**
    * Définit les champs par défaut pour le modèle.

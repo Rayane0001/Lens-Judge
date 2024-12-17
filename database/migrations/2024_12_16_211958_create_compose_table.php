@@ -15,13 +15,13 @@ return new class extends Migration
             $table->unsignedBigInteger('id_team');
             $table->unsignedBigInteger('id_user');
 
-            // Définir les clés étrangères sans redondance
+
             $table->foreign('id_user')->references('id')->on('users')->cascadeOnDelete();
             $table->foreign('id_team')->references('id')->on('teams')->cascadeOnDelete();
 
             $table->timestamps();
 
-            // Ajout d'une clé primaire composite pour éviter les doublons
+
             $table->primary(['id_user', 'id_team']);
         });
     }

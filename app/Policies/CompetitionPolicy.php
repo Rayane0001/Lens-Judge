@@ -11,7 +11,7 @@ class CompetitionPolicy
     use HandlesAuthorization;
 
     /**
-     * Vérifie si l'utilisateur peut voir les détails d'une compétition.
+     * Check if the user can view the details of a competition.
      */
     public function view(User $user, Competition $competition)
     {
@@ -30,7 +30,7 @@ class CompetitionPolicy
     }
 
     /**
-     * Vérifie si l'utilisateur peut voir le rapport final d'une compétition.
+     * Check if the user can view the final report of a competition.
      */
     public function viewReport(User $user, Competition $competition)
     {
@@ -42,7 +42,7 @@ class CompetitionPolicy
      */
     public function viewCompetition(User $user, Competition $competition)
     {
-        // Exemple : les rôles admin, coach et participant ont l'accès
+        // Example: roles admin, coach, and participant have access
         return in_array($user->role, ['admin', 'coach', 'participant']);
     }
 

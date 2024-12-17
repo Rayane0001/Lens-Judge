@@ -33,11 +33,11 @@ Route::post('/contact', function (Request $request) {
     return view('contact-result', ['data' => $request->all()]);
 })->name('contact.submit');
 
-// Affichage des formulaires
+// Displaying the forms
 Route::view('/login', 'login')->name('login');
 Route::view('/register', 'register')->name('register');
 
-// Inscription
+// Registration
 Route::post('/register', function (Request $request) {
     $request->validate([
         'name' => 'required|string|max:255',
@@ -51,10 +51,10 @@ Route::post('/register', function (Request $request) {
         'password' => Hash::make($request->password),
     ]);
 
-    return redirect()->route('login')->with('success', 'Inscription réussie. Connectez-vous !');
+    return redirect()->route('login')->with('success', 'Registration successful. Please log in!');
 });
 
-// Connexion
+// Login
 Route::post('/login', function (Request $request) {
     $credentials = $request->only('email', 'password');
 
@@ -63,10 +63,10 @@ Route::post('/login', function (Request $request) {
         return redirect()->route('dashboard.index');
     }
 
-    return back()->withErrors(['email' => 'Les informations de connexion sont incorrectes.']);
+    return back()->withErrors(['email' => 'The login information is incorrect.']);
 });
 
-// Déconnexion
+// Logout
 Route::post('/logout', function (Request $request) {
     Auth::logout();
     $request->session()->invalidate();
@@ -80,6 +80,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/dashboard/update', [DashboardController::class, 'update'])->name('dashboard.update');
 });
 
+/* CRUD page */
 
 /* page CRUD */
 
@@ -89,13 +90,13 @@ Route::get('/competitions/{id}/edit', [CompetitionController::class, 'edit'])->n
 Route::get('/competitions/{id}/destroy', [CompetitionController::class, 'destroy'])->name('competitions.destroy');
 
 
-// Route pour afficher le classement d'une compétition
+// Route to display the ranking of a competition
 Route::get('/competitions/{competition}/ranking', [RankingController::class, 'index'])->name('competitions.ranking');
 
-// Route pour afficher un challenge spécifique dans une compétition
+// Route to display a specific challenge in a competition
 Route::get('/competitions/{competition}/challenges/{challenge}', [ChallengeController::class, 'show'])->name('competitions.challenges.show');
 
-// Route pour soumettre une réponse pour un challenge
+// Route to submit an answer for a challenge
 Route::post('/competitions/{competition}/challenges/{challenge}/submit', [SubmissionController::class, 'store'])->name('competitions.challenges.submit');
 
 /* thread */
@@ -123,7 +124,7 @@ Route::put('/teams/{id}/update', [TeamController::class, 'update'])->name('teams
 // Delete a specific team
 Route::delete('/teams/{id}/destroy', [TeamController::class, 'destroy'])->name('teams.destroy');
 
-// Routes réservées aux admins
+// Routes reserved for admins
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/competitions', [CompetitionController::class, 'adminIndex'])->name('admin.competitions.index');
     Route::get('/admin/competitions/create', [CompetitionController::class, 'create'])->name('admin.competitions.create');

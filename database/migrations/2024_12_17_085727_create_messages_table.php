@@ -19,7 +19,6 @@ return new class extends Migration {
       $table->date('date');
       $table->primary(['id_user', 'id_thread']);
 
-      // Foreign keys
       $table->foreign('id_user')->references('id')->on('users')->onDelete('cascade');
       $table->foreign('id_thread')->references('id')->on('discussion_threads')->onDelete('cascade');
     });
