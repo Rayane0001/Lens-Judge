@@ -10,10 +10,13 @@ return new class extends Migration
     {
         Schema::create('submissions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('team_id')->constrained()->onDelete('cascade');
-            $table->integer('problem_number');
-            $table->integer('tries');
-            $table->integer('time');
+            $table->string('name');
+            $table->string('description');
+            $table->dateTime('date');
+            $table->string('solution');
+            $table->boolean('is_correct');
+            $table->foreignId('id_test')->constrained('tests')->onDelete('cascade');
+            $table->foreignId('id_team')->constrained('teams')->onDelete('cascade');
             $table->timestamps();
         });
 

@@ -15,4 +15,16 @@ class Challenge extends Model
     {
         return $this->belongsTo(Competition::class);
     }
+
+    public function tests()
+    {
+        return $this->belongsToMany(Test::class);
+    }
+
+    public function score()
+    {
+        return $this->belongsTo(Test::class, 'score')
+            ->as('score')
+            ->withPivot('value');
+    }
 }

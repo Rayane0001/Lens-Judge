@@ -1,0 +1,33 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Message;
+use App\Models\User;
+use App\Models\DiscussionThread;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class MessageFactory extends Factory
+{
+  /**
+   * Le nom du modèle associé à cette factory.
+   *
+   * @var string
+   */
+  protected $model = Message::class;
+
+  /**
+   * Définit les champs par défaut pour le modèle.
+   *
+   * @return array
+   */
+  public function definition(): array
+  {
+    return [
+        'id_user' => User::factory(),
+        'id_thread' => DiscussionThread::factory(),
+        'content' => $this->faker->randomElements(['skibidi', 'ohio', 'rizz', 'gyatt', 'bop', 'aura', 'rizzler', 'sigma'], 10),
+        'date' => $this->faker->date(),
+    ];
+  }
+}
