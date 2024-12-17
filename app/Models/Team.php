@@ -76,4 +76,13 @@ class Team extends Model
   {
     return $this->hasMany(Score::class, 'id_team'); // Clé étrangère explicite
   }
+
+    public function getTotalScoreAttribute()
+    {
+        $score = 0;
+        foreach($this->scores as $s){
+            $score += $s->value;
+        }
+        return $score;
+    }
 }

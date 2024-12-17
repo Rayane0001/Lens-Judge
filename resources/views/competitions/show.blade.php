@@ -43,8 +43,8 @@
                                 </td>
                                 <td>{{ $team->score }}</td>
                                 @foreach($team->submissions as $submission)
-                                    <td style="background-color: {{ $submission->submission ? 'green' : 'red' }}">
-                                        {{ $submission->submission ?? '-' }}
+                                    <td style="background-color: {{ $submission->is_correct ? 'green' : 'red' }}">
+                                        {{ $submission->date ?? '-' }}
                                     </td>
                                 @endforeach
                             </tr>
