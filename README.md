@@ -6,6 +6,8 @@
 [![Laravel](https://img.shields.io/badge/Laravel-10.x-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
+![Competition page with the live leaderboard](images/leaderboard.png)
+
 ## ✨ Features
 
 🎯 **Competition Management** - Create and manage programming contests  
@@ -58,6 +60,10 @@ php artisan serve
 | **Admin** | rayane.god@example.com | password |
 | **Coach** | rayane.dob@example.com | password |
 | **Contestant** | rayane.lol@example.com | password |
+
+## 📸 Competition list
+
+![List of available competitions](images/competitions.png)
 
 ## 🏗️ Architecture
 
